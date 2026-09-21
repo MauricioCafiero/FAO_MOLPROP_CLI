@@ -1,0 +1,73 @@
+{
+  "entries": [
+    {
+      "set_label": "anthropic_vs_anthropic",
+      "replicate": 1,
+      "batch_id": "anthropic-haiku-4-5_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep1/anthropic_HMGCR_2026-08-23_20-49-23.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep1/anthropic_HMGCR_2026-08-23_20-49-23.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "anthropic_vs_anthropic",
+      "replicate": 2,
+      "batch_id": "anthropic-haiku-4-5_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep2/anthropic_HMGCR_2026-08-23_21-14-23.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep2/anthropic_HMGCR_2026-08-23_21-14-23.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "anthropic_vs_anthropic",
+      "replicate": 3,
+      "batch_id": "anthropic-haiku-4-5_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep3/anthropic_HMGCR_2026-08-23_22-02-24.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep3/anthropic_HMGCR_2026-08-23_22-02-24.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "anthropic_vs_anthropic",
+      "replicate": 4,
+      "batch_id": "anthropic-haiku-4-5_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep4/anthropic_HMGCR_2026-08-23_22-30-38.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep4/anthropic_HMGCR_2026-08-23_22-30-38.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "anthropic_vs_anthropic",
+      "replicate": 5,
+      "batch_id": "anthropic-haiku-4-5_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep5/anthropic_HMGCR_2026-08-23_23-14-58.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4/anthropic_vs_anthropic/rep5/anthropic_HMGCR_2026-08-23_23-14-58.json",
+      "exit_code": 0
+    }
+  ],
+  "batch_id": "anthropic-haiku-4-5_vs_anthropic_5x4",
+  "batch_dir": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/anthropic-haiku-4-5_vs_anthropic_5x4",
+  "protein": "HMGCR",
+  "replicates": 5,
+  "sets": [
+    "anthropic_vs_anthropic"
+  ],
+  "mock_tools": false,
+  "models": {
+    "ollama": "deepseek-v4-pro",
+    "openai": "gpt-5.2",
+    "anthropic": "claude-haiku-4-5-20251001",
+    "gemini": "gemini-3-flash-preview"
+  }
+}

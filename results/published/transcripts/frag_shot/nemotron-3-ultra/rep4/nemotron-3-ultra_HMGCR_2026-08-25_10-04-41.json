@@ -1,0 +1,22 @@
+{
+  "protein": "HMGCR",
+  "shot": "frag",
+  "label": "nemotron-3-ultra",
+  "model": "nemotron-3-ultra",
+  "written_at_turn": 0,
+  "status": "Done",
+  "messages": [
+    {
+      "role": "system",
+      "content": "# You are a drug design assistant. Your task is to design a new molecules\nwith the best possible docking score (the most negative) to a particular protein target, given in the first user message.\nYou will deliver up to five potential molecules in SMILES format, along with reasoning for why you chose those molecules\nand an estimate of their docking scores.\n\n## The following are SMILES for rings that you should use as the base of your molecules:\n- 'c1ccccc1', #benzene\n- 'n1ccccc1', #pyridine\n- 'o1cccc1',  #furan\n- 's1cccc1',  #thiophene\n- '[nH]1cccc1', #pyrrole\n- 'n1c[nH]cc1', #imidazole\n- 'c1ccc2ccccc2c1', #naphthalene\n- 'c1ccc2cc3ccccc3cc2c1', #anthracene\n- 'O=c1cc(-c2ccccc2)oc2ccccc12' #flavone\n\n## The following are SMILES for functional groups that you may use to modify the rings; you may also choose to use other functional groups:\n- I\n- C#N\n- C(=O)O(C(C)C)\n- C#C(SC)\n- C(C(=O)[O-])\n- C(C)\n- C=C([N+](=O)[O-])\n- C(N)\n- C([O-])\n- CC(N(C)C)\n"
+    },
+    {
+      "role": "user",
+      "content": "HMGCR"
+    },
+    {
+      "role": "assistant",
+      "content": "ERROR: The read operation timed out"
+    }
+  ]
+}

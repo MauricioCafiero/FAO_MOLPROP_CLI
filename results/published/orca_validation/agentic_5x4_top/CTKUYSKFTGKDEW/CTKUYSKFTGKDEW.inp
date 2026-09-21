@@ -1,0 +1,5 @@
+! WB97M-V def2-tzvp RIJCOSX defgrid3 tightscf
+%pal nprocs 4 end
+%scf maxcore 4000 end
+%output print[P_Basis] 2 print[P_Mulliken] 1 end
+* xyzfile -2 1 geom.xyz

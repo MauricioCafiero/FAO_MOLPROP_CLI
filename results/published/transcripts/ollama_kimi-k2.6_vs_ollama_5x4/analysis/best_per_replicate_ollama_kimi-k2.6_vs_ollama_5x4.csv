@@ -1,0 +1,6 @@
+set_label,replicate,canonical_smiles,docking,docked_in_pocket,n_target_contacts,qed,alogp,sas,np
+ollama_vs_ollama,1,O=C([O-])Cc1ccc(-c2cccc3c2C=CC=CC=C3)c(-c2cc(=O)c3ccccc3o2)c1,-9.7,True,10,0.455,5.016,3.14,0.5
+ollama_vs_ollama,2,O=C([O-])Cc1cc(F)cc2oc(-c3ccc(F)cc3F)cc(=O)c12,-9.1,True,1,0.736,2.17,2.87,-0.16
+ollama_vs_ollama,3,NC(=O)Cc1ccc(-c2ccccc2F)c2oc(-c3ccc(F)cc3F)cc(=O)c12,-9.5,True,8,0.537,4.572,2.53,-0.48
+ollama_vs_ollama,4,O=C([O-])Cc1cccc2oc(-c3ccc4cc5ccccc5cc4c3)cc(=O)c12,-9.6,True,1,0.443,4.059,2.67,0.32
+ollama_vs_ollama,5,CC(C(=O)O)c1ccc2oc3ccccc3c(=O)c2c1,-8.0,True,6,0.725,3.134,2.47,0.26

@@ -1,0 +1,2 @@
+set_label,n_replicates,n_compounds,n_unique,n_gap_failed,gap_mean,gap_median,gap_best,qed_mean,alogp_mean,sas_mean,np_mean
+gemini_vs_gemini,5,24,21,0,0.536,0.558,0.158,0.489,3.826,2.875,-0.449

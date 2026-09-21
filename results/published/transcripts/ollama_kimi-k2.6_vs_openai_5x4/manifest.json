@@ -1,0 +1,71 @@
+{
+  "entries": [
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 1,
+      "batch_id": "ollama_kimi-k2.6_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep1/kimi-k2.6_HMGCR_2026-08-21_00-56-13.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep1/kimi-k2.6_HMGCR_2026-08-21_00-56-13.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 2,
+      "batch_id": "ollama_kimi-k2.6_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep2/kimi-k2.6_HMGCR_2026-08-21_01-36-18.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep2/kimi-k2.6_HMGCR_2026-08-21_01-36-18.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 3,
+      "batch_id": "ollama_kimi-k2.6_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep3/kimi-k2.6_HMGCR_2026-08-21_02-16-13.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep3/kimi-k2.6_HMGCR_2026-08-21_02-16-13.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 4,
+      "batch_id": "ollama_kimi-k2.6_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep4/kimi-k2.6_HMGCR_2026-08-21_02-40-37.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep4/kimi-k2.6_HMGCR_2026-08-21_02-40-37.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 5,
+      "batch_id": "ollama_kimi-k2.6_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep5/kimi-k2.6_HMGCR_2026-08-21_03-18-58.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4/ollama_vs_openai/rep5/kimi-k2.6_HMGCR_2026-08-21_03-18-58.json",
+      "exit_code": 0
+    }
+  ],
+  "batch_id": "ollama_kimi-k2.6_vs_openai_5x4",
+  "batch_dir": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_kimi-k2.6_vs_openai_5x4",
+  "protein": "HMGCR",
+  "replicates": 5,
+  "sets": [
+    "ollama_vs_openai"
+  ],
+  "models": {
+    "ollama": "kimi-k2.6",
+    "openai": "gpt-5.2",
+    "anthropic": "claude-haiku-4-5-20251001"
+  }
+}

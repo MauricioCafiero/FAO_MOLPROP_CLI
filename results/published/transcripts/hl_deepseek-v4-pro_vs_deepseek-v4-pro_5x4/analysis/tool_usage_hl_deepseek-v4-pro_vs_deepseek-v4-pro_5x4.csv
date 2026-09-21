@@ -1,0 +1,6 @@
+set_label,replicate,proposer_model,n_turns,total_tool_rounds,total_tool_calls,n_gap_calls,rounds_per_turn,calls_per_turn
+ollama_vs_ollama,1,deepseek-v4-pro,2,10,24,1,3.33,8.0
+ollama_vs_ollama,2,deepseek-v4-pro,1,8,17,5,4.0,8.5
+ollama_vs_ollama,3,deepseek-v4-pro,3,12,42,23,3.0,10.5
+ollama_vs_ollama,4,deepseek-v4-pro,4,22,110,104,4.4,22.0
+ollama_vs_ollama,5,deepseek-v4-pro,1,9,46,42,4.5,23.0

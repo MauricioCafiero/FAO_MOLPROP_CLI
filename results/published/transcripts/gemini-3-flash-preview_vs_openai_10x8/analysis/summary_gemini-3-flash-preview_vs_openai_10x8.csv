@@ -1,0 +1,2 @@
+set_label,n_replicates,n_compounds,n_unique,docking_mean,docking_median,docking_best,qed_mean,alogp_mean,sas_mean,np_mean
+gemini_vs_openai,3,13,13,-8.369,-8.6,-9.1,0.54,2.87,3.368,0.308

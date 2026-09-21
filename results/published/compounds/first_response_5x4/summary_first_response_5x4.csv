@@ -1,0 +1,6 @@
+set_label,n_replicates,n_compounds,n_unique,n_dock_failed,n_in_pocket,docking_mean,docking_median,docking_best,qed_mean,alogp_mean,sas_mean,np_mean
+anthropic,5,15,6,0,4,-5.04,-3.8,-8.8,0.457,0.654,2.939,-0.077
+deepseek,5,48,31,0,26,-7.969,-8.85,-11.1,0.519,1.122,3.102,0.181
+gemini,5,26,18,0,12,-7.681,-8.5,-8.9,0.638,1.743,2.892,0.004
+kimi,5,24,19,0,12,-8.575,-8.8,-9.6,0.579,2.735,2.625,0.115
+openai,5,21,17,0,7,-8.419,-8.6,-9.4,0.65,1.82,2.683,0.133

@@ -1,0 +1,6 @@
+set_label,replicate,proposer_model,n_turns,total_tool_rounds,total_tool_calls,n_docks,rounds_per_turn,calls_per_turn
+openai_vs_anthropic,1,gpt-5.2,6,7,21,13,1.17,3.5
+openai_vs_anthropic,2,gpt-5.2,6,8,18,7,1.33,3.0
+openai_vs_anthropic,3,gpt-5.2,6,8,20,7,1.33,3.33
+openai_vs_anthropic,4,gpt-5.2,6,7,16,6,1.17,2.67
+openai_vs_anthropic,5,gpt-5.2,3,6,11,4,2.0,3.67

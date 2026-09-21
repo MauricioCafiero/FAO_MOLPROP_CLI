@@ -1,0 +1,6 @@
+set_label,replicate,canonical_smiles,docking,docked_in_pocket,n_target_contacts,qed,alogp,sas,np
+ollama_vs_openai,1,CS(=O)(=O)c1cc(CC(=O)[O-])cc2cc3ccccc3cc12,-8.6,True,7,0.69,1.689,2.6,-0.57
+ollama_vs_openai,2,O=C([O-])Cc1cccc2oc(-c3ccc(F)cc3F)cc(=O)c12,-8.9,True,1,0.741,2.031,2.73,-0.27
+ollama_vs_openai,3,NC(=O)Cc1cc(F)cc2oc(-c3ccc(F)c(F)c3C(=O)[O-])cc(=O)c12,-9.1,True,1,0.737,1.269,3.09,-0.19
+ollama_vs_openai,4,Cc1c(F)ccc(-c2cc(=O)c3c(CC(O)CC(O)CC(=O)O)cc(F)cc3o2)c1F,-8.6,True,9,0.525,3.315,3.66,0.49
+ollama_vs_openai,5,NC(=O)Cc1cc(O)cc2oc(-c3cccc(Cl)c3S(N)(=O)=O)cc(=O)c12,-9.7,True,1,0.594,1.494,2.84,0.19

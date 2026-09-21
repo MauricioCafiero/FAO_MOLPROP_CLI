@@ -1,0 +1,2 @@
+set_label,n_replicates,n_compounds,n_unique,docking_mean,docking_median,docking_best,qed_mean,alogp_mean,sas_mean,np_mean
+gemini_vs_gemini,5,21,21,-8.781,-9.0,-9.8,0.481,2.773,3.55,0.245

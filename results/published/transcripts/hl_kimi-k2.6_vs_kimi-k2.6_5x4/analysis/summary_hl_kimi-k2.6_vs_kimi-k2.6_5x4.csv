@@ -1,0 +1,2 @@
+set_label,n_replicates,n_compounds,n_unique,n_gap_failed,gap_mean,gap_median,gap_best,qed_mean,alogp_mean,sas_mean,np_mean
+ollama_vs_ollama,5,28,27,0,1.042,0.309,0.157,0.572,2.237,2.559,-0.108

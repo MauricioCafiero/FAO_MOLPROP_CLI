@@ -1,0 +1,73 @@
+{
+  "entries": [
+    {
+      "set_label": "openai_vs_openai",
+      "replicate": 1,
+      "batch_id": "openai_gpt-5.2_vs_openai_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep1/openai_HMGCR_2026-08-23_10-50-06.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep1/openai_HMGCR_2026-08-23_10-50-06.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "openai_vs_openai",
+      "replicate": 2,
+      "batch_id": "openai_gpt-5.2_vs_openai_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep2/openai_HMGCR_2026-08-23_11-11-49.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep2/openai_HMGCR_2026-08-23_11-11-49.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "openai_vs_openai",
+      "replicate": 3,
+      "batch_id": "openai_gpt-5.2_vs_openai_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep3/openai_HMGCR_2026-08-23_12-17-50.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep3/openai_HMGCR_2026-08-23_12-17-50.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "openai_vs_openai",
+      "replicate": 4,
+      "batch_id": "openai_gpt-5.2_vs_openai_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep4/openai_HMGCR_2026-08-23_12-51-20.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep4/openai_HMGCR_2026-08-23_12-51-20.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "openai_vs_openai",
+      "replicate": 5,
+      "batch_id": "openai_gpt-5.2_vs_openai_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep5/openai_HMGCR_2026-08-23_13-17-09.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4/openai_vs_openai/rep5/openai_HMGCR_2026-08-23_13-17-09.json",
+      "exit_code": 0
+    }
+  ],
+  "batch_id": "openai_gpt-5.2_vs_openai_5x4",
+  "batch_dir": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_openai_5x4",
+  "protein": "HMGCR",
+  "replicates": 5,
+  "sets": [
+    "openai_vs_openai"
+  ],
+  "mock_tools": false,
+  "models": {
+    "ollama": "deepseek-v4-pro",
+    "openai": "gpt-5.2",
+    "anthropic": "claude-haiku-4-5-20251001",
+    "gemini": "gemini-3-flash-preview"
+  }
+}

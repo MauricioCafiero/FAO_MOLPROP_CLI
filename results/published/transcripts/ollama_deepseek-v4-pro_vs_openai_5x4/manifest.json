@@ -1,0 +1,72 @@
+{
+  "entries": [
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 1,
+      "batch_id": "ollama_deepseek-v4-pro_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "skipped",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep1/deepseek-v4-pro_HMGCR_2026-08-21_06-09-46.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep1/deepseek-v4-pro_HMGCR_2026-08-21_06-09-46.json",
+      "exit_code": null
+    },
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 2,
+      "batch_id": "ollama_deepseek-v4-pro_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "skipped",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep2/deepseek-v4-pro_HMGCR_2026-08-21_08-10-12.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep2/deepseek-v4-pro_HMGCR_2026-08-21_08-10-12.json",
+      "exit_code": null
+    },
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 3,
+      "batch_id": "ollama_deepseek-v4-pro_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep3/deepseek-v4-pro_HMGCR_2026-08-21_18-30-20.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep3/deepseek-v4-pro_HMGCR_2026-08-21_18-30-20.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 4,
+      "batch_id": "ollama_deepseek-v4-pro_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep4/deepseek-v4-pro_HMGCR_2026-08-21_20-39-13.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep4/deepseek-v4-pro_HMGCR_2026-08-21_20-39-13.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "ollama_vs_openai",
+      "replicate": 5,
+      "batch_id": "ollama_deepseek-v4-pro_vs_openai_5x4",
+      "script": "molopt.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep5/deepseek-v4-pro_HMGCR_2026-08-21_22-35-09.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4/ollama_vs_openai/rep5/deepseek-v4-pro_HMGCR_2026-08-21_22-35-09.json",
+      "exit_code": 0
+    }
+  ],
+  "batch_id": "ollama_deepseek-v4-pro_vs_openai_5x4",
+  "batch_dir": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/ollama_deepseek-v4-pro_vs_openai_5x4",
+  "protein": "HMGCR",
+  "replicates": 5,
+  "sets": [
+    "ollama_vs_openai"
+  ],
+  "models": {
+    "ollama": "deepseek-v4-pro",
+    "openai": "gpt-5.2",
+    "anthropic": "claude-haiku-4-5-20251001",
+    "gemini": "gemini-3-flash-preview"
+  }
+}

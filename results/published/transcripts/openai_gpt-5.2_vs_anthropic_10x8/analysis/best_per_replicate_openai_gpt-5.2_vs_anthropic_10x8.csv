@@ -1,0 +1,4 @@
+set_label,replicate,canonical_smiles,docking,docked_in_pocket,n_target_contacts,qed,alogp,sas,np
+openai_vs_anthropic,1,N#Cc1ccc(-c2nnnn2C(=O)NCCc2ccccc2-c2cc(=O)c3c(CC(=O)[O-])cccc3o2)cc1,-8.9,True,5.0,0.317,2.078,3.18,-0.86
+openai_vs_anthropic,2,O=C([O-])Cc1cccc2oc(-c3ccc(F)cc3)cc(=O)c12,-8.8,False,0.0,0.74,1.891,2.59,-0.02
+openai_vs_anthropic,3,O=C([O-])Cc1cccc2oc(-c3cc4c(cc3O)CCCC4)cc(=O)c12,-9.5,False,0.0,0.784,2.337,2.95,0.59

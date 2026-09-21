@@ -1,0 +1,4 @@
+set_label,replicate,canonical_smiles,docking,docked_in_pocket,n_target_contacts,qed,alogp,sas,np
+gemini_vs_openai,1,O=C(O)Cc1cc(O)cc2oc(-c3ccc(F)cc3Cl)cc(=O)c12,-9.1,True,1,0.755,3.585,2.51,0.38
+gemini_vs_openai,2,O=C([O-])C[C@@H](O)C[C@@H](O)C=Cc1ccc(-c2ccccc2)c2oc(-c3ccc(F)cc3F)cc(=O)c12,-9.1,True,10,0.389,3.67,3.78,0.3
+gemini_vs_openai,3,O=C([O-])C[C@@H](O)C[C@@H](O)Cc1cc(F)cc2oc(-c3ccc(F)cc3Cl)c(-c3ccc(F)cc3)c(=O)c12,-8.8,True,10,0.356,3.992,3.82,0.08

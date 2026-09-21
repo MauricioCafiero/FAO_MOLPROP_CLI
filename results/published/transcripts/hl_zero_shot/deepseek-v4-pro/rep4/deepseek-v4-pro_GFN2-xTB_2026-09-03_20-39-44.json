@@ -1,0 +1,22 @@
+{
+  "method": "GFN2-xTB",
+  "shot": "zero",
+  "label": "deepseek-v4-pro",
+  "model": "deepseek-v4-pro",
+  "written_at_turn": 0,
+  "status": "Done",
+  "messages": [
+    {
+      "role": "system",
+      "content": "# You are a materials science assistant. Your task is to design new molecules\nwith the best possible HOMO-LUMO gap (the smallest), computed with a particular method, given in the first user message.\nYou will deliver up to five potential molecules in SMILES format, along with reasoning for why you chose those molecules\nand an estimate of their HOMO-LUMO gaps.\n"
+    },
+    {
+      "role": "user",
+      "content": "GFN2-xTB HOMO-LUMO gap"
+    },
+    {
+      "role": "assistant",
+      "content": "ERROR: The read operation timed out"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+set_label,n_replicates,n_compounds,n_unique,docking_mean,docking_median,docking_best,qed_mean,alogp_mean,sas_mean,np_mean
+anthropic_vs_openai,3,10,10,-8.15,-8.0,-9.3,0.674,2.194,2.819,-0.298

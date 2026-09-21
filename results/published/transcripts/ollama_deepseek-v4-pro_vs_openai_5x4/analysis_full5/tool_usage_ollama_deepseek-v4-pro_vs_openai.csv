@@ -1,0 +1,6 @@
+set_label,replicate,proposer_model,n_turns,total_tool_rounds,total_tool_calls,n_docks,rounds_per_turn,calls_per_turn
+ollama_vs_openai,1,deepseek-v4-pro,6,23,55,22,3.83,9.17
+ollama_vs_openai,2,deepseek-v4-pro,4,9,18,3,2.25,4.5
+ollama_vs_openai,3,deepseek-v4-pro,6,19,41,15,3.17,6.83
+ollama_vs_openai,4,deepseek-v4-pro,6,18,50,16,3.0,8.33
+ollama_vs_openai,5,deepseek-v4-pro,4,16,34,7,4.0,8.5

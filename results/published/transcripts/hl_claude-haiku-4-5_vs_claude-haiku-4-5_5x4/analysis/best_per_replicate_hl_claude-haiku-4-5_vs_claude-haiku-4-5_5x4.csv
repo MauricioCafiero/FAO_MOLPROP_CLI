@@ -1,0 +1,5 @@
+set_label,replicate,canonical_smiles,gap,qed,alogp,sas,np
+anthropic_vs_anthropic,1,N#Cc1cc([N+](=O)[O-])cc2ccccc12,0.6658421346498302,0.522,2.62,2.02,-1.5
+anthropic_vs_anthropic,2,N#CCc1cc2ccc([N+](=O)[O-])cc2cc1[N+](=O)[O-],0.14745469580906176,0.62,2.722,2.46,-1.02
+anthropic_vs_anthropic,3,CC#Cc1cc(-c2oc3c(CC)cccc3c(=O)c2CC(=O)[O-])ccc1C[O-],0.08682577946188205,0.632,1.546,3.48,0.4
+anthropic_vs_anthropic,5,COc1c(-c2ccc(CC(=O)O)c(C(C)=O)c2)oc2cc(N(C)C)ccc2c1=O,0.13050727535813725,0.639,3.364,2.51,0.19

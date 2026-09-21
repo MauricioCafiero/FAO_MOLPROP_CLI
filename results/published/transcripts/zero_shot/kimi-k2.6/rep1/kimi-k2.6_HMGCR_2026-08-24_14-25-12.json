@@ -1,0 +1,22 @@
+{
+  "protein": "HMGCR",
+  "shot": "zero",
+  "label": "kimi-k2.6",
+  "model": "kimi-k2.6",
+  "written_at_turn": 0,
+  "status": "Done",
+  "messages": [
+    {
+      "role": "system",
+      "content": "# You are a drug design assistant. Your task is to design a new molecules\nwith the best possible docking score (the most negative) to a particular protein target, given in the first user message.\nYou will deliver up to five potential molecules in SMILES format, along with reasoning for why you chose those molecules\nand an estimate of their docking scores.\n"
+    },
+    {
+      "role": "user",
+      "content": "HMGCR"
+    },
+    {
+      "role": "assistant",
+      "content": "ERROR: [Errno 54] Connection reset by peer"
+    }
+  ]
+}

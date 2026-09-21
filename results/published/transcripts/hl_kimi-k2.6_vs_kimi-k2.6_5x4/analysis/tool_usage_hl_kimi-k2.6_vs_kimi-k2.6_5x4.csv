@@ -1,0 +1,6 @@
+set_label,replicate,proposer_model,n_turns,total_tool_rounds,total_tool_calls,n_gap_calls,rounds_per_turn,calls_per_turn
+ollama_vs_ollama,1,kimi-k2.6,5,29,29,24,4.83,4.83
+ollama_vs_ollama,2,kimi-k2.6,4,21,97,89,4.2,19.4
+ollama_vs_ollama,3,kimi-k2.6,2,13,28,19,4.33,9.33
+ollama_vs_ollama,4,kimi-k2.6,5,25,25,19,4.17,4.17
+ollama_vs_ollama,5,kimi-k2.6,5,23,66,59,3.83,11.0

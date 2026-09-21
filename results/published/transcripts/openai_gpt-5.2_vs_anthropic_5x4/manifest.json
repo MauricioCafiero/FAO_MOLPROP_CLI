@@ -1,0 +1,71 @@
+{
+  "entries": [
+    {
+      "set_label": "openai_vs_anthropic",
+      "replicate": 1,
+      "batch_id": "openai_gpt-5.2_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "skipped",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep1/openai_HMGCR_2026-08-20_10-48-30.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep1/openai_HMGCR_2026-08-20_10-48-30.json",
+      "exit_code": null
+    },
+    {
+      "set_label": "openai_vs_anthropic",
+      "replicate": 2,
+      "batch_id": "openai_gpt-5.2_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "skipped",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep2/openai_HMGCR_2026-08-20_10-58-13.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep2/openai_HMGCR_2026-08-20_10-58-13.json",
+      "exit_code": null
+    },
+    {
+      "set_label": "openai_vs_anthropic",
+      "replicate": 3,
+      "batch_id": "openai_gpt-5.2_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep3/openai_HMGCR_2026-08-20_13-29-41.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep3/openai_HMGCR_2026-08-20_13-29-41.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "openai_vs_anthropic",
+      "replicate": 4,
+      "batch_id": "openai_gpt-5.2_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep4/openai_HMGCR_2026-08-20_14-07-36.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep4/openai_HMGCR_2026-08-20_14-07-36.json",
+      "exit_code": 0
+    },
+    {
+      "set_label": "openai_vs_anthropic",
+      "replicate": 5,
+      "batch_id": "openai_gpt-5.2_vs_anthropic_5x4",
+      "script": "molopt_oa.py",
+      "protein": "HMGCR",
+      "status": "complete",
+      "md_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep5/openai_HMGCR_2026-08-20_14-57-01.md",
+      "sidecar_path": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4/openai_vs_anthropic/rep5/openai_HMGCR_2026-08-20_14-57-01.json",
+      "exit_code": 0
+    }
+  ],
+  "batch_id": "openai_gpt-5.2_vs_anthropic_5x4",
+  "batch_dir": "/Users/cafierom/Library/CloudStorage/OneDrive-UniversityofReading/Research-Reading/Python/python_bootcamp/FragGrow/FAO_MOLPROP_CLI/results/batches/openai_gpt-5.2_vs_anthropic_5x4",
+  "protein": "HMGCR",
+  "replicates": 5,
+  "sets": [
+    "openai_vs_anthropic"
+  ],
+  "models": {
+    "ollama": "deepseek-v4-pro",
+    "openai": "gpt-5.2",
+    "anthropic": "claude-haiku-4-5-20251001"
+  }
+}

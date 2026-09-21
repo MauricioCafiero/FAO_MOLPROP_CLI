@@ -1,0 +1,10 @@
+set_label,replicate,proposer_provider,proposer_model,adversary_provider,adversary_model,protein,original_smiles,canonical_smiles,inchikey,docking,docked_in_pocket,n_target_contacts,qed,alogp,sas,np,source_turn
+ollama_vs_openai,1,ollama,kimi-k2.6,openai,gpt-5.2,HMGCR,CC(N)C(=O)[O-],CC(N)C(=O)[O-],QNAYBMKLOCPYGJ-UHFFFAOYSA-M,-4.4,False,0,0.406,-1.916,3.72,-0.18,3
+ollama_vs_openai,1,ollama,kimi-k2.6,openai,gpt-5.2,HMGCR,O=c1cc(-c2c(F)cc(F)cc2)oc2cc(F)cc(CC([NH3+])C(=O)[O-])c12,[NH3+]C(Cc1cc(F)cc2oc(-c3ccc(F)cc3F)cc(=O)c12)C(=O)[O-],UDMZVSBJTPHGEC-UHFFFAOYSA-N,-8.2,True,7,0.741,0.78,3.76,-0.18,3
+ollama_vs_openai,1,ollama,kimi-k2.6,openai,gpt-5.2,HMGCR,O=c1cc(-c2c(F)cc(F)cc2)oc2cc(F)cc(CC(N)C(=O)[O-])c12,NC(Cc1cc(F)cc2oc(-c3ccc(F)cc3F)cc(=O)c12)C(=O)[O-],UDMZVSBJTPHGEC-UHFFFAOYSA-M,-8.2,True,7,0.759,1.497,3.38,-0.07,3
+ollama_vs_openai,1,ollama,kimi-k2.6,openai,gpt-5.2,HMGCR,O=c1cc(-c2c(F)cc(F)cc2)oc2cc(F)cc(CC(=O)O)c12,O=C(O)Cc1cc(F)cc2oc(-c3ccc(F)cc3F)cc(=O)c12,NUZSNALMQJZZKG-UHFFFAOYSA-N,-9.1,True,1,0.796,3.504,2.46,0.0,3
+ollama_vs_openai,1,ollama,kimi-k2.6,openai,gpt-5.2,HMGCR,O=c1cc(-c2c(F)cc(F)cc2)oc2cc(F)cc(CC(O)CC(=O)[O-])c12,O=C([O-])CC(O)Cc1cc(F)cc2oc(-c3ccc(F)cc3F)cc(=O)c12,GTPZFVZSUDSXOH-UHFFFAOYSA-M,-7.4,True,7,0.734,1.921,3.44,0.05,3
+ollama_vs_openai,2,ollama,kimi-k2.6,openai,gpt-5.2,HMGCR,c1(CC(=O)[O-])c(O)c(C(C)(C)C)c2cc3ccccc3cc2c1,CC(C)(C)c1c(O)c(CC(=O)[O-])cc2cc3ccccc3cc12,RGEPUKUERRMTQB-UHFFFAOYSA-M,-8.6,True,8,0.739,3.289,2.87,0.14,3
+ollama_vs_openai,2,ollama,kimi-k2.6,openai,gpt-5.2,HMGCR,c1(CC(=O)[O-])c(F)c(C(C)(C)C)c2cc3ccccc3cc2c1,CC(C)(C)c1c(F)c(CC(=O)[O-])cc2cc3ccccc3cc12,RTFHHWKFSSJZFO-UHFFFAOYSA-M,-8.5,True,8,0.677,3.722,2.9,-0.34,3
+ollama_vs_openai,3,ollama,kimi-k2.6,openai,gpt-5.2,HMGCR,O=c1cc(-c2ccc(F)cc2)oc2cccc(CC(=O)O)c12,O=C(O)Cc1cccc2oc(-c3ccc(F)cc3)cc(=O)c12,BRFHFOXUKKEZFN-UHFFFAOYSA-N,-8.8,False,0,0.806,3.226,2.16,0.16,4
+ollama_vs_openai,3,ollama,kimi-k2.6,openai,gpt-5.2,HMGCR,O=c1cc(-c2c(F)cc(F)cc2)oc2cccc(CC(=O)O)c12,O=C(O)Cc1cccc2oc(-c3ccc(F)cc3F)cc(=O)c12,GOYSDEOIVAFRAF-UHFFFAOYSA-N,-8.9,True,1,0.804,3.365,2.31,-0.1,4

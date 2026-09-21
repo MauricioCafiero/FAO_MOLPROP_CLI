@@ -1,0 +1,6 @@
+set_label,replicate,proposer_model,n_turns,total_tool_rounds,total_tool_calls,n_docks,rounds_per_turn,calls_per_turn
+gemini_vs_openai,1,gemini-3-flash-preview,6,30,30,24,5.0,5.0
+gemini_vs_openai,2,gemini-3-flash-preview,4,17,27,10,4.25,6.75
+gemini_vs_openai,3,gemini-3-flash-preview,5,18,21,5,3.6,4.2
+gemini_vs_openai,4,gemini-3-flash-preview,4,19,20,4,4.75,5.0
+gemini_vs_openai,5,gemini-3-flash-preview,6,24,24,6,4.0,4.0

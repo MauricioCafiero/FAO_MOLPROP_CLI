@@ -1,0 +1,7 @@
+set_label,replicate,proposer_provider,proposer_model,adversary_provider,adversary_model,protein,original_smiles,canonical_smiles,inchikey,docking,docked_in_pocket,n_target_contacts,qed,alogp,sas,np,source_turn
+ollama_vs_openai,2,ollama,deepseek-v4-pro,openai,gpt-5.2,HMGCR,O=c1cc(-c2c(S(=O)(=O)N)cc(F)cc2)oc2cccc(C(C(=O)[O-]))c12,NS(=O)(=O)c1cc(F)ccc1-c1cc(=O)c2c(CC(=O)[O-])cccc2o1,NSTKMGSBGHMARD-UHFFFAOYSA-M,-9.2,False,0,0.707,0.539,2.95,-0.48,2
+ollama_vs_openai,2,ollama,deepseek-v4-pro,openai,gpt-5.2,HMGCR,O=c1cc(-c2c(F)cc(F)cc2)oc2cccc(C(C(=O)[O-]))c12,O=C([O-])Cc1cccc2oc(-c3ccc(F)cc3F)cc(=O)c12,GOYSDEOIVAFRAF-UHFFFAOYSA-M,-8.9,True,1,0.741,2.031,2.73,-0.27,2
+ollama_vs_openai,2,ollama,deepseek-v4-pro,openai,gpt-5.2,HMGCR,O=c1cc(-c2ccc(F)cc2)oc2cccc(C(C(=O)[O-]))c12,O=C([O-])Cc1cccc2oc(-c3ccc(F)cc3)cc(=O)c12,BRFHFOXUKKEZFN-UHFFFAOYSA-M,-8.8,False,0,0.74,1.891,2.59,-0.02,2
+ollama_vs_openai,3,ollama,deepseek-v4-pro,openai,gpt-5.2,HMGCR,O=c1cc(-c2c(S(N)(=O)=O)cc(F)cc2)oc2cccc(C(C(=O)[O-]))c12,NS(=O)(=O)c1cc(F)ccc1-c1cc(=O)c2c(CC(=O)[O-])cccc2o1,NSTKMGSBGHMARD-UHFFFAOYSA-M,-9.2,False,0,0.707,0.539,2.95,-0.48,1
+ollama_vs_openai,3,ollama,deepseek-v4-pro,openai,gpt-5.2,HMGCR,O=c1cc(-c2c(F)cc(F)cc2)oc2cc(F)cc(C(C(=O)[O-]))c12,O=C([O-])Cc1cc(F)cc2oc(-c3ccc(F)cc3F)cc(=O)c12,NUZSNALMQJZZKG-UHFFFAOYSA-M,-9.1,True,1,0.736,2.17,2.87,-0.16,1
+ollama_vs_openai,3,ollama,deepseek-v4-pro,openai,gpt-5.2,HMGCR,O=c1cc(-c2ccc(F)cc2)oc2cccc(C(C(=O)O))c12,O=C(O)Cc1cccc2oc(-c3ccc(F)cc3)cc(=O)c12,BRFHFOXUKKEZFN-UHFFFAOYSA-N,-8.8,False,0,0.806,3.226,2.16,0.16,1

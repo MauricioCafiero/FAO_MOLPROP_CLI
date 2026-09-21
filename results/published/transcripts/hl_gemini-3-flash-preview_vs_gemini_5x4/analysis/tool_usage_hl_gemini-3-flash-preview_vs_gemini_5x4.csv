@@ -1,0 +1,6 @@
+set_label,replicate,proposer_model,n_turns,total_tool_rounds,total_tool_calls,n_gap_calls,rounds_per_turn,calls_per_turn
+gemini_vs_gemini,1,gemini-3-flash-preview,1,9,63,55,4.5,31.5
+gemini_vs_gemini,2,gemini-3-flash-preview,2,13,44,35,4.33,14.67
+gemini_vs_gemini,3,gemini-3-flash-preview,3,17,56,48,4.25,14.0
+gemini_vs_gemini,4,gemini-3-flash-preview,2,9,26,20,3.0,8.67
+gemini_vs_gemini,5,gemini-3-flash-preview,3,14,56,42,3.5,14.0

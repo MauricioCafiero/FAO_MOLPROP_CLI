@@ -1,0 +1,6 @@
+set_label,replicate,proposer_model,n_turns,total_tool_rounds,total_tool_calls,n_docks,rounds_per_turn,calls_per_turn
+anthropic_vs_anthropic,1,claude-haiku-4-5-20251001,6,23,43,13,3.83,7.17
+anthropic_vs_anthropic,2,claude-haiku-4-5-20251001,6,24,31,6,4.0,5.17
+anthropic_vs_anthropic,3,claude-haiku-4-5-20251001,6,24,30,8,4.0,5.0
+anthropic_vs_anthropic,4,claude-haiku-4-5-20251001,6,24,37,7,4.0,6.17
+anthropic_vs_anthropic,5,claude-haiku-4-5-20251001,5,19,41,6,3.8,8.2

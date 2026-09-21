@@ -1,0 +1,6 @@
+set_label,replicate,canonical_smiles,gap,qed,alogp,sas,np
+openai_vs_openai,1,N#Cc1ccc(-c2cc(N)cc3c(-c4ccc(C#N)cc4)cccc23)cc1,0.03359399527481801,0.488,5.499,2.18,-0.44
+openai_vs_openai,2,COC(=O)c1ccc2oc(-c3cccc(N(c4ccccc4)c4ccccc4)c3C#N)cc(=O)c2c1,0.03581708576691716,0.268,6.588,2.56,-0.43
+openai_vs_openai,3,O=c1cc(-c2cccc(C(F)(F)F)c2C(F)(F)F)oc2cc(C(F)(F)F)ccc12,0.07751625629842664,0.415,6.516,2.7,-0.25
+openai_vs_openai,4,Nc1ccc2cc(NI)cc(F)c2c1,0.1370130828221856,0.482,3.323,2.75,-0.92
+openai_vs_openai,5,CN(C)c1cccc(-c2cc(=O)c3cc(C#CC#N)ccc3o2)c1C#N,0.1047163922981319,0.669,3.273,2.96,-0.3

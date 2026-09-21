@@ -1,0 +1,2 @@
+set_label,n_replicates,n_compounds,n_unique,docking_mean,docking_median,docking_best,qed_mean,alogp_mean,sas_mean,np_mean
+ollama_vs_openai,5,17,14,-8.806,-8.9,-9.6,0.642,2.826,2.656,0.15

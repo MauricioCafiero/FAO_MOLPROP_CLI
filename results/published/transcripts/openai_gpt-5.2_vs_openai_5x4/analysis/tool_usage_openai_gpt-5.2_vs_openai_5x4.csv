@@ -1,0 +1,6 @@
+set_label,replicate,proposer_model,n_turns,total_tool_rounds,total_tool_calls,n_docks,rounds_per_turn,calls_per_turn
+openai_vs_openai,1,gpt-5.2,5,11,18,6,2.2,3.6
+openai_vs_openai,2,gpt-5.2,6,10,21,7,1.67,3.5
+openai_vs_openai,3,gpt-5.2,6,5,23,9,0.83,3.83
+openai_vs_openai,4,gpt-5.2,6,12,25,13,2.0,4.17
+openai_vs_openai,5,gpt-5.2,6,13,22,7,2.17,3.67

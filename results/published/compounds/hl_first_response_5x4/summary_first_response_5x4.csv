@@ -1,0 +1,6 @@
+set_label,n_replicates,n_compounds,n_unique,n_gap_failed,gap_mean,gap_median,gap_best,qed_mean,alogp_mean,sas_mean,np_mean
+anthropic,5,26,16,0,1.322,0.605,0.199,0.539,0.63,3.016,-0.69
+deepseek,5,33,24,0,1.024,0.184,0.019,0.53,2.918,2.621,-0.286
+gemini,5,28,22,0,1.22,0.357,0.158,0.462,2.898,3.032,-0.32
+kimi,5,25,21,0,0.674,0.3,0.14,0.561,3.144,2.582,-0.228
+openai,5,31,25,0,0.547,0.195,0.054,0.505,3.984,2.508,-0.538

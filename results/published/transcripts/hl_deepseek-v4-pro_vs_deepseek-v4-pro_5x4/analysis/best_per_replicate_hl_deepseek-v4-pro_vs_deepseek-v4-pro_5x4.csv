@@ -1,0 +1,6 @@
+set_label,replicate,canonical_smiles,gap,qed,alogp,sas,np
+ollama_vs_ollama,1,Nc1ccc2cc(NI)cc(F)c2c1,0.1370130828221856,0.482,3.323,2.75,-0.92
+ollama_vs_ollama,2,N#Cc1cccc(-c2cc(=O)c3c([N+](=O)[O-])cccc3o2)c1,0.01873638980728637,0.533,3.24,2.36,-0.63
+ollama_vs_ollama,3,N#Cc1cccc(-c2cc(=O)c3c([N+](=O)[O-])cccc3o2)c1,0.018720640749032073,0.533,3.24,2.36,-0.63
+ollama_vs_ollama,4,COc1cccc(-c2c(-c3cccc(C(=O)OC(C)C)c3)oc3ccccc3c2=O)c1,0.11164232822212217,0.392,5.701,2.19,-0.14
+ollama_vs_ollama,5,INc1ccc2ccccc2c1,0.18392909391457246,0.616,3.602,2.19,-0.72

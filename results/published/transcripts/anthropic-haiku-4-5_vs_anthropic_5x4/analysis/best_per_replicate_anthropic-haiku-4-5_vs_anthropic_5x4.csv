@@ -1,0 +1,5 @@
+set_label,replicate,canonical_smiles,docking,docked_in_pocket,n_target_contacts,qed,alogp,sas,np
+anthropic_vs_anthropic,1,NC(=O)Cc1cc(F)cc2oc(-c3ccc(F)cc3)cc(=O)c12,-8.9,True,1,0.807,2.766,2.38,0.0
+anthropic_vs_anthropic,2,O=C([O-])Cc1ccc(CC(=O)[O-])c(-c2cc(=O)c3c(C=C[N+](=O)[O-])ccc(C=C[N+](=O)[O-])c3o2)c1,-9.4,True,6,0.309,0.54,3.88,0.29
+anthropic_vs_anthropic,4,Nc1cc(CC(=O)[O-])cc(-c2cc(=O)c3c(CC(=O)[O-])cc(Cl)cc3o2)c1,-9.0,True,1,0.623,0.28,3.41,0.22
+anthropic_vs_anthropic,5,O=C([O-])Cc1ccc2oc(-c3ccccc3O)cc(=O)c2c1CC(=O)[O-],-8.9,True,1,0.67,-0.25,3.31,0.51

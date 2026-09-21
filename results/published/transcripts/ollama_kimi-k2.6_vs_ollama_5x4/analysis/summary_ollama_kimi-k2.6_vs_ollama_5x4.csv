@@ -1,0 +1,2 @@
+set_label,n_replicates,n_compounds,n_unique,docking_mean,docking_median,docking_best,qed_mean,alogp_mean,sas_mean,np_mean
+ollama_vs_ollama,5,16,16,-8.931,-9.0,-9.7,0.637,3.305,2.577,0.118

@@ -1,0 +1,6 @@
+set_label,replicate,canonical_smiles,docking,docked_in_pocket,n_target_contacts,qed,alogp,sas,np
+openai_vs_openai,1,O=C([O-])Cc1cccc2oc(-c3ccc(F)cc3F)cc(=O)c12,-8.9,True,1,0.741,2.031,2.73,-0.27
+openai_vs_openai,2,Cc1c(-c2ccccc2)oc2cccc(C(O)CC(O)C(=O)[O-])c2c1=O,-8.7,True,9,0.715,1.303,3.61,0.41
+openai_vs_openai,3,NS(=O)(=O)c1cc(F)ccc1-c1cc(=O)c2c(CC(=O)O)cccc2o1,-9.2,False,0,0.714,1.874,2.57,-0.33
+openai_vs_openai,4,CS(=O)(=O)c1ccccc1-c1cc(=O)c2c(CC(=O)[O-])cccc2o1,-8.7,True,1,0.694,1.156,2.82,-0.15
+openai_vs_openai,5,O=C([O-])C(O)CC/C=C/CCc1cccc2oc(-c3ccc(F)cc3)cc(=O)c12,-8.3,True,1,0.592,2.979,3.39,0.77

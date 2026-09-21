@@ -1,0 +1,4 @@
+set_label,replicate,proposer_model,n_turns,total_tool_rounds,total_tool_calls,n_docks,rounds_per_turn,calls_per_turn
+ollama_vs_openai,1,kimi-k2.6,4,24,73,64,6.0,18.25
+ollama_vs_openai,2,kimi-k2.6,4,29,60,32,7.25,15.0
+ollama_vs_openai,3,kimi-k2.6,5,18,68,58,3.6,13.6
