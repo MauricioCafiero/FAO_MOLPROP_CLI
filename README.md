@@ -567,9 +567,11 @@ Further analyses:
   `statin_pharmacophore_featmap_sym3d.py` — how close the docking arm's molecules
   come to the six known statins (ECFP/Tanimoto; ODDT count-cosine; 3D FeatMap).
   Note that `statin_pharmacophore_count_cosine.py` imports its pharmacophore
-  helpers from a **sibling repo** (`~/python_mac/sim_assist/code/similarity_functions.py`,
-  added to `sys.path` at import time), so it only runs on a machine that also has
-  that checkout; the other two are self-contained.
+  helpers (`_pharm_counts_for_smiles`, `_pharm_cosine_similarity`) from
+  `code/similarity_functions.py` in the separate **sim_assist** repo,
+  <https://github.com/MauricioCafiero/sim_assist>, which it adds to `sys.path` at
+  import time — so it needs a local checkout of that repo to run. The other two
+  statin scripts are self-contained.
 - `code_hl/make_summary_tables.py` — `SUMMARY_TABLES.md` for the HL arm. Every
   metric is computed **per replicate first, then averaged** (not pooled over
   compounds), with the spread given as the SD across replicates.
