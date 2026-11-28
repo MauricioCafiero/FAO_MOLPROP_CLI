@@ -1,11 +1,22 @@
 # FAO_MOLPROP_CLI
 
-Adversarial molecule optimization on the command line. An **Ollama** main model
-designs molecules to bind a protein target, calling chemistry + docking tools to
-propose and score them; an **adversary** model (OpenAI or Anthropic) critiques
-each proposal; the main model refines until it signals `Done`. Every step is
-written to a timestamped Markdown report under `results/`, with a JSON messages
-sidecar written alongside it so a stopped run can be resumed.
+Adversarial molecule design on the command line, and the benchmark study built
+around it. A **proposer** LLM designs molecules for an objective, calling
+chemistry + scoring tools to build and evaluate them; an **adversary** LLM
+critiques each proposal; the proposer refines until it signals `Done`. Every
+step is written to a timestamped Markdown report with a JSON messages sidecar
+alongside it, so a stopped run can be resumed.
+
+There are **two objectives (arms)**, each with its own copy of the pipeline:
+
+| Arm | Directory | Objective | Scorer |
+|-----|-----------|-----------|--------|
+| Docking | `code/` | best (most negative) docking score against a protein target, default HMGCR | AutoDock Vina via **dockstring**, plus a pocket-contact check |
+| HL gap | `code_hl/` | HOMO–LUMO gap | **GFN2-xTB** via `tblite` (ORCA DFT single points for cross-validation) |
+
+Proposers and adversaries can be **OpenAI**, **Anthropic**, **Gemini**, or any
+**Ollama**-served model (hosted cloud or a local daemon), in any pairing —
+including a model critiquing itself (the self-critique ablation).
 
 `molopt.py` is a single-file CLI port of `Ollama_MolOpt.ipynb`, which is kept in
 the repo as the reference/source of truth for the prompts.
@@ -14,81 +25,151 @@ the repo as the reference/source of truth for the prompts.
 
 Headless loop, one target at a time:
 
-1. The main (Ollama) model is seeded with a starting molecule/score list
-   (`code/adversarial_set.md`) and reasoning instructions.
+1. The proposer is seeded with a starting molecule/score list
+   (`adversarial_set.md`) and reasoning instructions.
 2. It reasons about the data and calls **chemistry tools** (grow a scaffold,
-   swap groups, dock, check drug-likeness, …) to explore chemical space.
+   swap groups, dock or compute a gap, check drug-likeness, …) to explore
+   chemical space.
 3. Each proposal is sent to the **adversary**, which finds flaws in the
-   reasoning / estimated docking scores and suggests modifications.
-4. The main model revises in light of the critique. The loop ends when the main
-   model replies `Done` (robustly detected: a trailing standalone `Done` after a
-   final proposal counts) or when `--max-turns` is hit.
+   reasoning / estimated scores and suggests modifications.
+4. The proposer revises in light of the critique. The loop ends when it replies
+   `Done` (robustly detected: a trailing standalone `Done` after a final
+   proposal counts) or when `--max-turns` is hit.
 
 Docking is done with **dockstring** against a receptor (default target HMGCR);
 the prepared DUD-E receptor `.pdb` files live at the repo root. Docking works
 for any of dockstring's 58 targets; the `dock_and_get_interacting_residues`
 residue-contact report additionally needs a prepared receptor PDB on disk.
 Targets with a receptor PDB available are **HMGCR, ADRB1, ADRB2, MAOB, DRD2**
-(mapped in `RECEPTOR_FILES` in `code/docking_module.py`). Docking is the
+(mapped in `RECEPTOR_FILES` in `code/docking_module.py`). Scoring is the
 runtime bottleneck, not the LLM.
 
 ## Architecture
 
-- **Main model** — Ollama, function-calling. Hosted default `https://ollama.com`
-  with a bearer token, or a local daemon via `--ollama-host
-  http://localhost:11434`. `--think`/`--no-think` auto-enables thinking for
-  models that support it (the built-in set all do; `NO_THINK_MODELS` is empty).
-- **Adversary** — `--adversary openai|anthropic`. OpenAI uses the Responses API
-  (`client.responses.create`); Anthropic uses the Messages API
-  (`client.messages.create`). SDKs are lazy-imported so a missing dep doesn't
-  block the other. The Anthropic client passes an explicit
-  `base_url="https://api.anthropic.com"` (overridable via `--anthropic-base-url`)
-  so it bypasses any ambient `ANTHROPIC_BASE_URL` pointing at a local proxy.
-- **Chemistry tools** — reused unchanged from `code/`:
+- **Providers** — any of four, on either side of the loop:
+  - **Ollama** (`molopt.py`), function-calling. Hosted default
+    `https://ollama.com` with a bearer token, or a local daemon via
+    `--ollama-host http://localhost:11434`. `--think`/`--no-think`
+    auto-enables thinking for models that support it (the built-in set all do;
+    `NO_THINK_MODELS` is empty).
+  - **OpenAI** — Responses API (`client.responses.create`).
+  - **Anthropic** — Messages API (`client.messages.create`), with an explicit
+    `base_url="https://api.anthropic.com"` (overridable via
+    `--anthropic-base-url`) so it bypasses any ambient `ANTHROPIC_BASE_URL`
+    pointing at a local proxy.
+  - **Gemini** — `google-genai`, native function calling (`molopt_oa.py` only).
+  SDKs are lazy-imported so a missing dep doesn't block the others.
+- **Two entry points per arm** — `molopt.py` leads with an Ollama proposer
+  (`--adversary openai|anthropic|ollama`); `molopt_oa.py` leads with a
+  closed-weight proposer (`--start openai|anthropic|gemini`,
+  `--adversary openai|anthropic|gemini`). Passing the same provider on both
+  sides gives self-critique.
+- **Chemistry tools** — shared within each arm:
   - `MolPropOp.py`: `grow_cycle`, `replace_groups`, `make_random_list`,
     `related`, `lipinski`
-  - `docking_module.py`: `dock_and_get_interacting_residues`,
+  - `docking_module.py` (docking arm): `dock_and_get_interacting_residues`,
     `calculate_SAS_and_NP`, plus the shared mutable `scoring_args`
     (`[cpu_count, protein]`) and the NumPy-2 `np.in1d` shim.
-- **Robustness** — auto-retry on Ollama connection errors (`--max-retries`);
-  tool-call exceptions are fed back to the model for self-correction;
-  `--max-tool-calls` caps per-turn tool rounds (once hit, a text-only summary is
-  forced — a stuck model can't loop forever); invalid substituents are surfaced
-  to the model as `invalid SMILES, skipped` entries so it stops retrying them.
+  - `hl_gap_module.py` (HL arm): `calculate_HL_gap` (GFN2-xTB via `tblite`,
+    RDKit ETKDGv3 + MMFF geometry), `calculate_SAS_and_NP`, and its own
+    `scoring_args` (`[cpu_count, method]`).
+- **Robustness** — auto-retry on connection errors (`--max-retries`,
+  `--api-timeout`); tool-call exceptions are fed back to the model for
+  self-correction; `--max-tool-calls` caps per-turn tool **rounds** (once hit, a
+  text-only summary is forced — a stuck model can't loop forever); invalid
+  substituents are surfaced to the model as `invalid SMILES, skipped` entries so
+  it stops retrying them. `--mock-tools` swaps the real scorer for an instant
+  synthetic score, for smoke-testing the loop without the CPU cost.
 
 ## Repository layout
 
 ```
-code/
-  molopt.py                   # the CLI: Ollama main model + OpenAI/Anthropic adversary
-  molopt_oa.py                # variant: OpenAI <-> Anthropic <-> Gemini adversaries (--start selects proposer)
-  run_replicates.py           # run N replicates of each adversary set; writes a manifest
-  analyze_replicates.py       # compare final compounds across sets/replicates (CSV + stats + plots)
-  test_models.py               # smoke-test candidate Ollama cloud models
-  verify_results.py           # verify a run's final molecules and store them in sqlite
-  vina_dock.py                 # standalone Vina docking harness incl. blind pocket detection
-  _gemini_smoke.py            # one-shot smoke test for GeminiActor tool-calling
-  adversarial_set.md          # starting molecule/score list fed to the model
-  MolPropOp.py                # molecular-property operations (grow/replace/...)
-  docking_module.py           # dockstring docking + SAS/NP scoring
-  mock_tools.py                # --mock-tools synthetic-score stand-in (smoke-test w/o real docking)
-Ollama_MolOpt.ipynb           # original notebook (reference, not deleted)
-new_models_to_add.txt         # candidate cloud model names (with -cloud suffix)
-.env.example                  # copy to .env and fill in API keys
-requirements.txt              # full deps (base + chem stack + LLM SDKs)
-requirements-base.txt         # minimal build deps (setuptools/wheel/six)
-requirements-oddt.txt         # optional: oddt (heavier scientific stack)
+code/                           # DOCKING arm
+  molopt.py                     # CLI: Ollama proposer + OpenAI/Anthropic/Ollama adversary
+  molopt_oa.py                  # CLI: OpenAI/Anthropic/Gemini proposer (--start) + adversary
+  docking_module.py             # dockstring docking, residue contacts, SAS/NP scoring
+  MolPropOp.py                  # molecular-property operations (grow/replace/...)
+  adversarial_set.md            # starting molecule/score list fed to the model
+  mock_tools.py                 # --mock-tools synthetic-score stand-in
+  vina_dock.py                  # standalone Vina harness incl. blind pocket detection
+  verify_results.py             # verify a run's final molecules; store them in sqlite
+  test_models.py                # smoke-test candidate Ollama cloud models
+  _gemini_smoke.py              # one-shot smoke test for GeminiActor tool-calling
+  # --- study: run ---
+  run_replicates.py             # N replicates of each adversary set; writes a manifest
+  run_zero_few_shot.py          # non-agentic baselines: zero-/few-/frag-shot, 12 proposers
+  run_ga_baseline.py            # non-LLM baseline: GA on real Vina fitness (--pool frag10|full)
+  make_first_response_baseline.py  # turn-1-only baseline, mined from agentic transcripts
+  # --- study: analyse ---
+  analyze_replicates.py         # final compounds per set/replicate (CSVs + stats + plots)
+  analyze_shot_vs_agentic_stats.py # replicate-level stats: shots vs agentic vs GA
+  analyze_fragment_usage.py     # does frag-shot actually use the suggested fragments?
+  smiles_validity.py            # SMILES validity rates per workflow (both arms)
+  smiles_list_validity.py       # validity of design-list lines
+  smiles_validity_clean.py      # validity on cleaned tokens
+  sample_list_invalid.py        # sample/characterise invalid tokens
+  statin_similarity_tanimoto.py        # ECFP/Tanimoto vs the six known statins
+  statin_pharmacophore_count_cosine.py # ODDT count-cosine pharmacophore metric
+  statin_pharmacophore_featmap_sym3d.py # symmetric multi-conformer RDKit FeatMap 3D
+  # --- study: figures / structures / publishing ---
+  make_grid_images.py           # grids for the 5-proposer 5x4 study
+  make_baseline_grid_images.py  # grids for the zero-/few-/frag-shot baselines
+  make_ablation_grid_images.py  # grids for the self-critique ablation
+  make_ga_grid_images.py        # grids for the GA baseline
+  make_first_response_grid_images.py # grids for the first-response baseline
+  make_top_binder_sdfs.py                 # real-dock each proposer's top binder -> SDF
+  make_top_binder_sdfs_10x8_selfcritic.py # same, 10x8 self-critique batches
+  make_baseline_top_binder_sdfs.py        # same, baseline conditions
+  make_first_response_top_sdfs.py         # same, first-response baseline (docking only)
+  publish_batches.py            # one-way sync of the public share -> results/published/
+code_hl/                        # HL-GAP arm (same pipeline, GFN2-xTB objective)
+  molopt.py, molopt_oa.py       # as above, but --method GFN2-xTB instead of --protein
+  hl_gap_module.py              # GFN2-xTB HOMO-LUMO gap via tblite + SAS/NP
+  MolPropOp.py, adversarial_set.md, mock_tools.py
+  run_replicates.py, run_zero_few_shot.py, run_ga_baseline.py
+  analyze_replicates.py, analyze_shot_vs_agentic_stats.py
+  make_grid_images.py, make_grouped_grid_images.py, make_summary_tables.py
+  make_orca_validation_subset.py  # ORCA 6 single-point inputs for the top compounds
+  run_orca_validation.sh          # resumable detached ORCA runner
+  run_hl_ollama_nothink_5x4.sh    # kimi no-think ablation launcher
+Ollama_MolOpt.ipynb             # original notebook (reference, not deleted)
+GPT_ANT_zero-shot.py            # superseded prototype -> code/run_zero_few_shot.py --shot zero
+GPT_ANT_ONE_SHOT.py             # superseded prototype -> code/run_zero_few_shot.py --shot few
+new_models_to_add.txt           # candidate cloud model names (with -cloud suffix)
+.env.example                    # copy to .env and fill in API keys
+requirements.txt                # full deps (base + chem stack + LLM SDKs + tblite)
+requirements-base.txt           # minimal build deps (setuptools/wheel/six)
+requirements-oddt.txt           # optional: oddt (heavier scientific stack)
 suppressing_rdkit_smiles_errors.md  # drop-in fix to silence RDKit parse logs
-HMGCR_dude_receptor_2.pdb      # HMGCR receptor used by the code (selected via RECEPTOR_FILES)
-HMGCR_dude_receptor.pdb        # older copy, kept as a backup; not referenced by the code
-dude_receptor_ADRB1.pdb        # ADRB1 receptor for residue-contact analysis
-dude_receptor_ADRB2.pdb        # ADRB2 receptor for residue-contact analysis
-MAOB-Dud-e-receptor.pdb        # MAOB receptor for residue-contact analysis
-DRD2_target.pdb                # DRD2 receptor (converted from DRD2_target.pdbqt via Open Babel)
-molecules.sqlite               # accumulated verified molecules + recomputed metrics (created on first run)
-results/                       # timestamped session reports (.md) + JSON message sidecars (.json)
-results/batches/               # replicate-batch output; a separate private repo, gitignored here
+HMGCR_dude_receptor_2.pdb       # HMGCR receptor used by the code (via RECEPTOR_FILES)
+HMGCR_dude_receptor.pdb         # older copy, kept as a backup; not referenced by the code
+dude_receptor_ADRB1.pdb         # ADRB1 receptor for residue-contact analysis
+dude_receptor_ADRB2.pdb         # ADRB2 receptor for residue-contact analysis
+MAOB-Dud-e-receptor.pdb         # MAOB receptor for residue-contact analysis
+DRD2_target.pdb                 # DRD2 receptor (converted from DRD2_target.pdbqt via Open Babel)
+molecules.sqlite                # accumulated verified molecules + recomputed metrics
+results/                        # timestamped session reports (.md) + JSON message sidecars
+results/published/              # committed public raw-data share (see below)
+results/batches/                # working study output; a separate private repo, gitignored here
 ```
+
+### `results/published/`
+
+The committed public raw-data share of the study, written from the private
+working tree by `code/publish_batches.py` (one-way copy, never deletes, records
+every file's source path + sha256 in `manifest.json`):
+
+| Directory | Contents |
+|---|---|
+| `transcripts/` | raw session transcripts (`.md` + `.json` sidecars) per replicate; `hl_*` = HL arm, the rest docking |
+| `compounds/` | scored per-compound records: `compounds_*.csv`, `summary_*.csv`, `best_per_replicate_*.csv`, `tool_usage_*.csv` |
+| `structures/` | SDF files, incl. `first_response_5x4/` top binders |
+| `images/`, `hl_images/` | grid figures and score plots for each arm |
+| `orca_validation/` | ORCA single-point validation of the top HL compounds |
+
+Derived analysis documents (validity tables, `FINAL_TABLES.md`, the statin
+similarity write-ups) stay in the private `fao_batches` repo; see
+`results/published/README.md` for the full layout and provenance.
 
 ## Install
 
@@ -109,8 +190,8 @@ pip install -r requirements-base.txt        # setuptools, wheel, six
 #    to build and/or drag in incompatible deps). Required by docking_module.py.
 pip install --no-build-isolation -r requirements-oddt.txt   # oddt
 
-# 3) all other packages last (rdkit, dockstring, pyscf, openbabel-wheel,
-#    ollama, openai, anthropic, ...)
+# 3) all other packages last (rdkit, dockstring, pyscf, openbabel-wheel, tblite,
+#    ollama, openai, anthropic, google-genai, ...)
 pip install -r requirements.txt
 ```
 
@@ -119,11 +200,12 @@ pip install -r requirements.txt
 > shells out to both need `fao-env/bin` on PATH; without activation `import oddt` crashes with
 > `AttributeError: ...OBElementTable` and docking fails with `FileNotFoundError: obabel`.
 
-> **Replicate analysis** (`analyze_replicates.py`) also needs matplotlib, which is *not* in
-> `requirements.txt` (it's optional, analysis-only): `pip install matplotlib` in the activated
-> venv. Run a batch with `code/run_replicates.py`, then `python code/analyze_replicates.py --batch-dir
-> results/batches/<batch_id>`. Add `--skip-docking` to produce all CSVs/plots without the
-> CPU-heavy dockstring recomputation.
+> **Analysis-only extras**, listed as comments in `requirements.txt` rather than
+> installed by default: `pandas` + `matplotlib` (both arms'
+> `analyze_replicates.py` and most `make_*` scripts), `statsmodels` + `tabulate`
+> (`analyze_shot_vs_agentic_stats.py`), and `scikit-fingerprints`
+> (`statin_similarity_tanimoto.py`). `pip install` them in the activated venv
+> when you need them.
 
 > **Why the order matters:** `oddt` is unmaintained and its build is fragile. If
 > you `pip install -r requirements.txt` first and then `oddt`, or let `oddt`
@@ -135,17 +217,22 @@ pip install -r requirements.txt
 >
 > Note: `openbabel-wheel` and `rdkit` are pip-installable wheels on macOS/manylinux.
 
+The ORCA cross-validation step (`code_hl/run_orca_validation.sh`) needs a local
+**ORCA 6** install plus OpenMPI; it is not pip-installable and is only required
+to reproduce the DFT validation, not the study itself.
+
 ## Configure
 
 Copy `.env.example` to `.env` and fill in keys, **or** export them in your shell
 (`source ~/.zshrc` if they live there). Real environment variables always override
-`.env`, which is only read from the directory you run `molopt.py` from.
+`.env`, which is only read from the directory you run the CLI from.
 
 | Variable          | Used by                          | Required?                          |
 |-------------------|----------------------------------|------------------------------------|
-| `OLLAMA_API_KEY`  | main model (hosted endpoint)     | yes for `https://ollama.com`; no for local daemon |
-| `OPENAI_API_KEY`  | `--adversary openai`             | only if using the OpenAI adversary |
-| `ANTHROPIC_API_KEY` | `--adversary anthropic`        | only if using the Anthropic adversary |
+| `OLLAMA_API_KEY`  | Ollama proposer/adversary (hosted endpoint) | yes for `https://ollama.com`; no for local daemon |
+| `OPENAI_API_KEY`  | OpenAI proposer/adversary        | only if using OpenAI |
+| `ANTHROPIC_API_KEY` | Anthropic proposer/adversary   | only if using Anthropic |
+| `GEMINI_API_KEY`  | Gemini proposer/adversary (`molopt_oa.py`) | only if using Gemini |
 
 ## Usage
 
@@ -161,67 +248,90 @@ python3 code/molopt.py --model gemma4:31b --think
 python3 code/molopt.py --model qwen3.5:397b \
   --adversary anthropic --adversary-model claude-haiku-4-5-20251001
 
+# Ollama self-critique: the same model on both sides of the loop
+python3 code/molopt.py --model kimi-k2.6 --adversary ollama
+
 # quick chemistry-stack check with no LLM keys
 python3 code/molopt.py --self-test
 ```
 
-`molopt_oa.py` is the OpenAI↔Anthropic variant (no Ollama): `--start openai|anthropic`
-picks which provider leads as the tool-calling proposer; the other provider is the
-critique-only adversary. Otherwise the loop and outputs are the same as `molopt.py`.
+`molopt_oa.py` leads with a closed-weight proposer: `--start openai|anthropic|gemini`
+picks the tool-calling proposer and `--adversary openai|anthropic|gemini` the
+critic (defaulting to a different provider than `--start`). Passing the same
+provider to both gives self-critique. Otherwise the loop and outputs are
+identical to `molopt.py`.
 
 ```bash
 python3 code/molopt_oa.py --protein HMGCR --start openai \
   --openai-model gpt-5.2 --anthropic-model claude-haiku-4-5-20251001
+python3 code/molopt_oa.py --protein HMGCR --start gemini --adversary gemini
 python3 code/molopt_oa.py --self-test
 ```
 
-See `python3 code/molopt.py --help` / `python3 code/molopt_oa.py --help` for the full option lists.
+The HL arm is the same, with `--method` in place of `--protein`:
+
+```bash
+python3 code_hl/molopt.py --method GFN2-xTB --model deepseek-v4-pro
+python3 code_hl/molopt_oa.py --start gemini --adversary openai
+```
+
+See `--help` on any of them for the full option lists.
 
 ### Key flags
 
 | Flag | Default | Purpose |
 |------|---------|---------|
-| `--protein` | `HMGCR` | Dockstring target. Docking works for any of dockstring's 58 targets; residue-contact analysis needs a receptor PDB on disk (HMGCR, ADRB1, ADRB2, MAOB). |
-| `--model` | `deepseek-v4-pro` | Ollama main model (API name, no `-cloud` suffix). |
-| `--adversary` | `openai` | `openai` (default `gpt-5.2`) or `anthropic` (default `claude-haiku-4-5-20251001`). |
-| `--max-turns` | `20` | Safety cap on adversary↔main turns. |
-| `--max-tool-calls` | `12` | Per-turn cap on tool-calling rounds; forces a text summary once hit. |
+| `--protein` | `HMGCR` | Docking target (docking arm). Docking works for any of dockstring's 58 targets; residue-contact analysis needs a receptor PDB on disk (HMGCR, ADRB1, ADRB2, MAOB, DRD2). |
+| `--method` | `GFN2-xTB` | HL arm only, in place of `--protein`; `GFN1-xTB` and `IPEA1-xTB` also available. |
+| `--model` | `deepseek-v4-pro` | Ollama proposer for `molopt.py` (API name, no `-cloud` suffix). |
+| `--start` | `openai` | `molopt_oa.py` only: which provider proposes (`openai`, `anthropic`, `gemini`). |
+| `--adversary` | `openai` (`molopt.py`) / other-than-`--start` (`molopt_oa.py`) | Critic provider. `molopt.py`: `openai`, `anthropic`, `ollama`. `molopt_oa.py`: `openai`, `anthropic`, `gemini`. |
+| `--adversary-model` | per provider | `gpt-5.2` (openai), `claude-haiku-4-5-20251001` (anthropic), `gemini-3-flash-preview` (gemini), same as `--model` (ollama self-critique). |
+| `--max-turns` | `20` | Safety cap on adversary↔proposer turns. |
+| `--max-tool-calls` | `12` | Per-turn cap on tool-calling **rounds** (each round may batch several calls); forces a text summary once hit. |
+| `--max-retries` | `3` | Retries on API/Ollama connection errors. |
+| `--api-timeout` | provider default | Per-request timeout, seconds. |
 | `--ollama-host` | `https://ollama.com` | Use `http://localhost:11434` for a local daemon. |
-| `--context-file` | `code/adversarial_set.md` | Starting molecule/score list. Ignored when `--resume` is given. |
+| `--context-file` | `<arm>/adversarial_set.md` | Starting molecule/score list. Ignored when `--resume` is given. |
 | `--resume` | off | Resume a prior run from its JSON sidecar; skips context seeding + the initial model turn and continues from the last assistant message. |
 | `--results-dir` | `./results` | Where timestamped reports + sidecars are written. |
 | `--trace` | off | Write the full thinking + tool-call trace into the results `.md`. |
+| `--mock-tools` | off | Replace the real scorer with an instant synthetic value (loop smoke-test). |
 | `--rdkit-verbose` | off | Re-enable RDKit `SMILES Parse Error` stderr (silenced by default). |
 | `--quiet` | off | Suppress thinking/content/tool prints to stdout. |
 | `--self-test` | — | Run the chemistry tools directly with no LLM keys, then exit. |
-| `--list-models` | — | Print the built-in model list and exit. |
+| `--list-models` | — | Print the built-in Ollama model list and exit. |
 
 ## Models
 
-The built-in Ollama set (see `--list-models`) is the cloud catalog with the
+The built-in Ollama set (`--list-models`) is the cloud catalog with the
 `-cloud`/`:cloud` suffix dropped — that suffix is a catalog label; the **chat API
 name drops it** (e.g. `gemma4:31b-cloud` → `gemma4:31b`, `glm-5.2:cloud` →
-`glm-5.2`). `new_models_to_add.txt` lists the catalog names; `molopt.py` uses the
-stripped API names. All five current models support thinking + tool-calling
-simultaneously (verified by `test_models.py`), so `NO_THINK_MODELS` is empty; the
-old model list and old no-think set are kept as comments for backwards
-compatibility.
+`glm-5.2`). `new_models_to_add.txt` lists the catalog names; the CLIs use the
+stripped API names. All five models in `OLLAMA_MODELS` support thinking +
+tool-calling simultaneously (verified by `test_models.py`), so `NO_THINK_MODELS`
+is empty; the old model list and old no-think set are kept as comments for
+backwards compatibility.
+
+`OLLAMA_MODELS` is a convenience list, **not** the study's proposer set:
+`--model` accepts any API name, and the baselines additionally used
+`kimi-k2.6`, `nemotron-3-nano/super/ultra` and `gpt-oss:20b/120b`
+(see `MODELS` in `run_zero_few_shot.py`).
 
 ## Outputs
 
-Each run writes `results/<model>_<protein>_<timestamp>.md` containing the turn
-headers, the main model's proposals, and the adversary feedback. By default only
-terse section headers + text go to the `.md`; the full thinking/tool-call trace
-goes to stdout (use `--trace` to include it in the `.md` too). The final line
-reports the terminal status: `# Session end: Done` (model signalled Done) or a
+Each run writes `results/<model>_<target>_<timestamp>.md` containing the turn
+headers, the proposer's proposals, and the adversary feedback (`<target>` is the
+protein for the docking arm, the method for the HL arm). By default only terse
+section headers + text go to the `.md`; the full thinking/tool-call trace goes
+to stdout (use `--trace` to include it in the `.md` too). The final line reports
+the terminal status: `# Session end: Done` (model signalled Done) or a
 `MAX_TURNS` message.
 
-### Example: GLM-5.2 + Claude adversary optimizing HMGCR
-
-A full adversarial run (the command used for the example below):
+### Example: DeepSeek-v4-pro + Claude adversary optimizing HMGCR
 
 ```bash
-python3 -u molopt.py --protein HMGCR --model glm-5.2 \
+python3 -u code/molopt.py --protein HMGCR --model deepseek-v4-pro \
   --adversary anthropic --adversary-model claude-haiku-4-5-20251001 \
   --max-turns 2 --max-tool-calls 3
 ```
@@ -232,43 +342,6 @@ molecules, so the default `12` would mean ~540 dockings per turn (~75 min/turn).
 explore before the adversary critiques. (Once the cap is hit the model is
 nudged to emit a text summary — *without* saying `Done` — so the adversary
 loop still runs.)
-
-The run completed two full adversary↔main cycles (initial model turn, then
-Turn 1 and Turn 2), each adversary critique driving a refinement:
-
-| Phase | What happened |
-|-------|---------------|
-| Initial turn | Model explores the coumarin-flavone scaffold via `grow_cycle`; reaches ~-9.3 with bis-phenyl carboxylates (LogP ~5.6, **fails Lipinski**) |
-| Adversary 1 | "Analysis of Proposed Molecules" — flags the over-lipophilic phenyl-rich hits, suggests heteroaromatic replacements |
-| Turn 1 | Model applies the suggestion: replaces pendant phenyl with 3-pyridinyl |
-| Adversary 2 | "Critical Analysis of Proposed Molecules" — confirms the pyridine gain, pushes for F substitution + validation |
-| Turn 2 | Model lands the breakthrough: **-9.5** with LogP **4.44** (now **passes Lipinski**) |
-
-Best molecules (dockstring units, more negative is better; Mac scores — see
-the macOS caveat below):
-
-| # | SMILES | Score | QED | LogP | Lipinski | SAS |
-|---|-------|:---:|:---:|:---:|:---:|:---:|
-| 1 (di-pyridine + F) | `O=c1cc(-c2c(c7cccnc7)cc(F)cc2)oc2c(c7cccnc7)ccc(C(C(=O)[O-]))c12` | **-9.5** | ~0.40 | ~4.0 | ✅ | pending |
-| 2 (di-pyridine + Me) | `O=c1cc(-c2c(c7cccnc7)cc(C(C))cc2)oc2c(c7cccnc7)ccc(C(C(=O)[O-]))c12` | **-9.5** | 0.371 | 4.44 | ✅ | 2.98 |
-| 3 (phenyl + Me) | `O=c1cc(-c2c(c7ccccc7)cc(C(C))cc2)oc2cccc(C(C(=O)[O-]))c12` | **-9.0** | 0.523 | 3.98 | ✅ | 2.66 |
-
-The SAR the loop converged on: keep the chromone carboxylate anchor
-(`C(C(=O)[O-])`), and **replace pendant phenyls with 3-pyridinyl** — the
-nitrogen adds H-bond acceptors and polar surface area, improving *both* binding
-(-9.3 → -9.5) and drug-likeness (LogP 5.65 → 4.44). Position matters:
-3-pyridinyl (-9.5) >> 4-pyridinyl (-8.9) >> 2-pyridinyl (-8.3).
-
-Results for this run: `results/glm-5.2_HMGCR_2026-06-28_12-44-57.md`
-(+ `.json` messages sidecar — see [Resuming a run](#resuming-a-run)).
-
-### Example: DeepSeek-v4-pro + Claude adversary optimizing HMGCR
-
-```bash
-python3 -u molopt.py --protein HMGCR --model deepseek-v4-pro \
-  --adversary anthropic --adversary-model claude-haiku-4-5-20251001 \
-  --max-turns 2 --max-tool-calls 3
-```
 
 This run was **started fresh, killed during Turn 1, then resumed** from its JSON
 sidecar (`--resume results/deepseek-v4-pro_HMGCR_2026-06-29_10-29-38.json`). The
@@ -283,7 +356,8 @@ final summary.
 | Adversary 2 | Confirms position 8 is optimal but re-raises the binding-site concern and nitrovinyl liability; asks for Rosuvastatin comparison |
 | Turn 2 | Model docks Rosuvastatin, confirms the molecules hit a **different (likely allosteric) pocket**, and finalizes 5 candidates |
 
-Best molecules (verification values from `verify_results.py`):
+Best molecules (verification values from `verify_results.py`; dockstring units,
+more negative is better — Mac scores, see the macOS caveat below):
 
 | # | SMILES | Score | QED | LogP | SAS | NP |
 |---|-------|:---:|:---:|:---:|:---:|:---:|
@@ -304,44 +378,12 @@ Result files:
 - Original run: `results/deepseek-v4-pro_HMGCR_2026-06-29_10-29-38.md`
 - Resumed run: `results/deepseek-v4-pro_HMGCR_2026-06-29_11-44-49.md`
 
-### Example: Kimi-k2.7-code + Claude adversary optimizing HMGCR
-
-```bash
-python3 -u molopt.py --protein HMGCR --model kimi-k2.7-code \
-  --adversary anthropic --adversary-model claude-haiku-4-5-20251001 \
-  --max-turns 2 --max-tool-calls 3
-```
-
-This run completed two full adversary↔main cycles, ending with
-`MAX_TURNS_REACHED` and a full final summary.
-
-| Phase | What happened |
-|-------|---------------|
-| Initial turn | Model starts from the provided flavone leads and finds **−9.0** with a 6-hydroxy-2,4-difluorophenyl flavone carboxylate; proposes 5 candidates |
-| Adversary 1 | Challenges whether the −9.0 estimate is real, asks for Lipinski/QED/SAS validation, suggests positional isomers and alternative charged anchors |
-| Turn 1 | Model validates: the −9.0 is real; discovers 2,4-diF-phenyl is optimal among fluorophenyls; rules out 6-OMe (−7.7) and alternative carboxylate positions (−8.2/−8.4) |
-| Adversary 2 | Pushes for larger aryl groups (naphthyl/biphenyl), sulfonate/phosphonate anchors, and final drug-likeness assessment |
-| Turn 2 | Model finds a **2-naphthyl** scaffold is superior; the 2-naphthyl sulfonate reaches **−9.4**, while the 2-naphthyl carboxylate is close behind at **−9.3** |
-
-Best molecules (verification values from `verify_results.py`):
-
-| # | SMILES | Score | QED | LogP | SAS | NP |
-|---|-------|:---:|:---:|:---:|:---:|:---:|
-| 1 (2-naphthyl sulfonate) | `O=c1cc(-c2ccc3ccccc3c2)oc2cccc(CS(=O)(=O)[O-])c12` | **−9.40** | 0.517 | 3.66 | 2.63 | 0.15 |
-| 2 (2-naphthyl carboxylate) | `O=C([O-])Cc1cccc2oc(-c3ccc4ccccc4c3)cc(=O)c12` | −9.30 | 0.579 | 2.91 | 2.57 | 0.29 |
-| 3 (2,4-diF-phenyl + 6-OH) | `O=C([O-])Cc1cc(O)cc2oc(-c3ccc(F)cc3F)cc(=O)c12` | −9.00 | **0.789** | 1.74 | 2.92 | 0.39 |
-| 4 (2,4-diF-phenyl) | `O=C([O-])Cc1cccc2oc(-c3ccc(F)cc3F)cc(=O)c12` | −8.90 | 0.741 | 2.03 | 2.73 | −0.27 |
-| 5 (para-F-phenyl) | `O=C([O-])Cc1cccc2oc(-c2ccc(F)cc2)cc(=O)c12` | −8.80 | 0.740 | 1.89 | 2.59 | −0.02 |
-
-The key SAR: a **2-naphthyl** group at the flavone 2-position gives better
-shape complementarity than phenyl, boosting scores by ~0.4–0.5 kcal/mol. The
-**sulfonate** anchor scores slightly higher than carboxylate (−9.4 vs −9.3) but
-has lower QED (0.517 vs 0.579). If drug-likeness is the priority, **molecule #3**
-is the best balanced: QED 0.789, SAS 2.92, and still −9.0. The 2,4-difluorophenyl
-+ 6-OH pattern had already reached −9.0 in Turn 1 and remains the most
-ligand-efficient option.
-
-Result file: `results/kimi-k2.7-code_HMGCR_2026-06-29_12-18-58.md`
+Two further single-run examples from the same period — GLM-5.2
+(`results/glm-5.2_HMGCR_2026-06-28_12-44-57.md`, which converged on replacing
+pendant phenyls with 3-pyridinyl, −9.5 at LogP 4.44) and Kimi-k2.7-code
+(`results/kimi-k2.7-code_HMGCR_2026-06-29_12-18-58.md`, which found a 2-naphthyl
+scaffold at −9.4) — are kept in `results/` with their full transcripts. For
+systematic comparisons use the study pipeline below rather than single runs.
 
 ### Resuming a run
 
@@ -349,11 +391,11 @@ Every run also writes a JSON messages sidecar next to the `.md` report (same
 timestamp stem, `.json`), updated incrementally after each turn (atomically, so
 a killed run still leaves a usable sidecar of the last completed turn). Use
 `--resume <sidecar.json>` to pick up a stopped run from where it left off
-instead of re-seeding from `code/adversarial_set.md`:
+instead of re-seeding from `adversarial_set.md`:
 
 ```bash
 # resume the example run from its sidecar, for one more refinement turn
-python3 -u molopt.py --resume results/glm-5.2_HMGCR_2026-06-28_12-44-57.json \
+python3 -u code/molopt.py --resume results/glm-5.2_HMGCR_2026-06-28_12-44-57.json \
   --protein HMGCR --model glm-5.2 --adversary anthropic \
   --adversary-model claude-haiku-4-5-20251001 --max-turns 1
 ```
@@ -394,28 +436,44 @@ the shared `scoring_args` list). For a partial run whose last section is the
 `# Initial model response:`, the verifier falls back to that block, so even a
 killed run's initial proposals can be captured.
 
-## Replicate comparison (`run_replicates.py` + `analyze_replicates.py`)
+## The study pipeline
 
-To compare how the **adversary pairing** affects the designed molecules, run several
-replicates of each adversary set, then analyze the final compounds by property.
+The benchmark compares the agentic adversarial loop against progressively
+weaker controls, on both arms. Everything below exists in `code/` (docking) and,
+except where noted, in `code_hl/` (HL gap). All of it writes under
+`results/batches/` (the private working tree).
 
-The four adversary sets (each is one (proposer, adversary) pairing; the proposer has
-the chemistry tools, the adversary critiques):
+### 1. Agentic replicates — `run_replicates.py`
 
-| set label              | script        | proposer (tools) | adversary (critique) |
-|------------------------|---------------|------------------|----------------------|
-| `openai_vs_anthropic`  | `molopt_oa.py` `--start openai`    | OpenAI    | Anthropic |
-| `anthropic_vs_openai`  | `molopt_oa.py` `--start anthropic` | Anthropic | OpenAI    |
-| `ollama_vs_openai`     | `molopt.py` `--adversary openai`    | Ollama    | OpenAI    |
-| `ollama_vs_anthropic`  | `molopt.py` `--adversary anthropic` | Ollama    | Anthropic |
+Runs `--replicates` sessions of each **adversary set** (one (proposer, adversary)
+pairing) **sequentially** — scoring is CPU-bound, so no parallelism. The ten
+available sets:
 
-`run_replicates.py` runs `--replicates` sessions of each set **sequentially** (docking
-is CPU-bound, so no parallelism). Each replicate gets its own `--results-dir` under
-`results/batches/<batch_id>/<set>/rep<N>/` (one run → one `.md` + one `.json` sidecar),
-and a `manifest.json` at the batch root records every job. It is resumable: a replicate
-with a terminal sidecar (`Done` / `max_turns_reached`) is skipped on re-launch, so a
-killed batch loses no completed work (`--force` re-runs all). It refuses to run unless
-`obabel` is on PATH — i.e. the venv is activated (see the note in Install).
+| set label | command | proposer (tools) | adversary (critique) |
+|---|---|---|---|
+| `openai_vs_anthropic` | `molopt_oa.py --start openai` | OpenAI | Anthropic |
+| `anthropic_vs_openai` | `molopt_oa.py --start anthropic` | Anthropic | OpenAI |
+| `gemini_vs_openai` | `molopt_oa.py --start gemini --adversary openai` | Gemini | OpenAI |
+| `gemini_vs_anthropic` | `molopt_oa.py --start gemini --adversary anthropic` | Gemini | Anthropic |
+| `ollama_vs_openai` | `molopt.py --adversary openai` | Ollama | OpenAI |
+| `ollama_vs_anthropic` | `molopt.py --adversary anthropic` | Ollama | Anthropic |
+| `openai_vs_openai` | `molopt_oa.py --start openai --adversary openai` | OpenAI | itself |
+| `anthropic_vs_anthropic` | `molopt_oa.py --start anthropic --adversary anthropic` | Anthropic | itself |
+| `gemini_vs_gemini` | `molopt_oa.py --start gemini --adversary gemini` | Gemini | itself |
+| `ollama_vs_ollama` | `molopt.py --adversary ollama` | Ollama | itself |
+
+`--sets` defaults to the four non-Gemini cross-provider sets. The four
+`X_vs_X` sets are the **self-critique ablation**: holding the critic identity
+equal to the proposer isolates how much of the loop's gain comes from the
+adversary being a *different* model rather than from critique as such.
+
+Each replicate gets its own `--results-dir` under
+`results/batches/<batch_id>/<set>/rep<N>/` (one run → one `.md` + one `.json`
+sidecar), and a `manifest.json` at the batch root records every job. It is
+resumable: a replicate with a terminal sidecar (`Done` / `max_turns_reached`) is
+skipped on re-launch, so a killed batch loses no completed work (`--force`
+re-runs all). It refuses to run unless `obabel` is on PATH — i.e. the venv is
+activated (see the note in Install).
 
 ```bash
 source fao-env/bin/activate          # required (openbabel bindings + obabel CLI)
@@ -423,27 +481,60 @@ source fao-env/bin/activate          # required (openbabel bindings + obabel CLI
 # quick: 1 rep of one set, see the commands only
 python code/run_replicates.py --dry-run --replicates 1 --sets openai_vs_anthropic
 
-# real batch: 3 reps of all 4 sets. Launch detached so a long batch survives the shell:
+# real batch: 3 reps of all 4 default sets. Launch detached so a long batch survives the shell:
 fao-env/bin/python -c "import subprocess; subprocess.Popen(['fao-env/bin/python','code/run_replicates.py','--replicates','3'], stdout=open('run_replicates.log','ab'), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)"
 tail -f run_replicates.log
 ```
 
-Then analyze. `analyze_replicates.py` reads the manifest, extracts the final-compound
-SMILES from each completed run's last model-response block (reusing `verify_results.py`'s
-extractor), recomputes the five metrics (docking, QED, aLogP, SAS, NP) via the project
-helpers, and writes to `results/batches/<batch_id>/analysis/`:
+> **One writer per manifest.** Never run two `run_replicates.py` /
+> `run_zero_few_shot.py` processes against the same `manifest.json` at once: the
+> last writer's stale in-memory copy silently clobbers the other's entries, with
+> no error.
+
+### 2. Non-agentic baselines
+
+- **`run_zero_few_shot.py --shot zero|few|frag`** — a *single* LLM call per
+  replicate: no tools, no adversary, no refinement. `zero` names only the
+  target; `few` supplies the full `adversarial_set.md` molecule/score list;
+  `frag` supplies a fixed menu of base rings and functional groups to build
+  from. `--models` defaults to all 12 proposers (OpenAI, Anthropic, Gemini,
+  kimi-k2.6, deepseek-v4-pro, gemma4, glm-5.2, nemotron-3-nano/super/ultra,
+  gpt-oss-20b/120b), `--replicates` defaults to 5. Supersedes the root
+  `GPT_ANT_zero-shot.py` / `GPT_ANT_ONE_SHOT.py` prototypes.
+- **`make_first_response_baseline.py --study dock|hl`** — the *first-response*
+  condition: tools in turn 1, but no critique and no refinement. Rather than
+  re-running anything, it mines the proposer's first response out of the
+  existing agentic transcripts.
+- **`run_ga_baseline.py`** — the non-LLM control: a population GA over
+  `MolPropOp.py`'s base-ring vocabulary with **real docking score as the only
+  fitness**, no chemical reasoning at all. `--preset 5x4|10x8` matches the
+  agentic evaluation budget; `--pool frag10|full` matches the chemical space
+  (`frag10` = exactly the 10 fragments frag-shot showed the LLM, for a fair
+  GA-vs-frag-shot comparison; `full` = the whole ~390-item substituent pool, for
+  comparison against zero-shot, which saw no menu).
+
+### 3. Analysis
+
+`analyze_replicates.py` reads a batch manifest, extracts the final-compound
+SMILES from each completed run's last model-response block (reusing
+`verify_results.py`'s extractor), recomputes the metrics via the project helpers,
+and writes to `results/batches/<batch_id>/analysis/`:
 
 - `compounds_<batch>.csv` — one row per proposed molecule, tagged with
-  `set_label, replicate, proposer_model, adversary_model, protein` + the 5 metrics.
-- `summary_<batch>.csv` — per-set aggregate stats (n_compounds, n_unique, docking
-  mean/median/best, QED/aLogP/SAS/NP means).
-- `best_per_replicate_<batch>.csv` — best-by-docking molecule per (set, replicate).
+  `set_label, replicate, proposer_model, adversary_model, protein` + the metrics.
+- `summary_<batch>.csv` — per-set aggregate stats.
+- `best_per_replicate_<batch>.csv` — best-scoring molecule per (set, replicate).
+- `tool_usage_<batch>.csv` — actual tool calls per run (note that
+  `--max-tool-calls` caps *rounds*, so call counts come from here, not the flag).
 - `dock_dist_by_set.png`, `best_dock_by_replicate.png`, `qed_vs_dock.png`,
-  `property_dist_by_set.png`.
+  `property_dist_by_set.png` (HL arm: `gap_dist_by_set.png`,
+  `best_gap_by_replicate.png`, `qed_vs_gap.png`, `property_dist_by_set.png`).
 
-Unlike `verify_results.py` (which dedups globally and skips known molecules), the
-analyzer calls the extractor per-run independently, so the **same SMILES appearing in
-multiple replicates is kept** — that overlap is part of the comparison.
+For the docking arm each compound also gets a **`docked_in_pocket`** flag:
+dockstring returning no pose for the box counts as out-of-pocket, otherwise the
+pose's residue contacts are checked against the target residues named in the
+system message. It is reported alongside score, because a very negative score at
+a site the target doesn't use is not a hit.
 
 ```bash
 python code/analyze_replicates.py --batch-dir results/batches/<batch_id>
@@ -451,9 +542,80 @@ python code/analyze_replicates.py --batch-dir results/batches/<batch_id>
 python code/analyze_replicates.py --batch-dir results/batches/<batch_id> --skip-docking
 ```
 
-`--skip-docking` leaves the `docking` column blank and skips the docking-dependent
-plots; the QED/aLogP/SAS/NP metrics (RDKit-only) and the property/QED plots are still
+`--skip-docking` (HL: `--skip-gaps`) leaves the score column blank and skips the
+score-dependent plots; the RDKit-only metrics and their plots are still
 produced. Requires `matplotlib` (see the note in Install).
+
+Unlike `verify_results.py` (which dedups globally and skips known molecules), the
+analyzer calls the extractor per-run independently, so the **same SMILES appearing
+in multiple replicates is kept** — that overlap is part of the comparison.
+
+Further analyses:
+
+- `analyze_shot_vs_agentic_stats.py` — the headline statistics: zero-/few-/frag-shot
+  vs the agentic loop vs both GA baselines. Primary tests are **replicate-level**
+  with proposer as a blocking variable (compound-level rows are not independent and
+  would pseudoreplicate); compound-level tests are reported only as a secondary
+  lens. Needs `statsmodels` + `tabulate`.
+- `analyze_fragment_usage.py` — whether frag-shot compounds actually build on the
+  suggested rings/groups, not just how they score.
+- `smiles_validity.py`, `smiles_list_validity.py`, `smiles_validity_clean.py`,
+  `sample_list_invalid.py` — SMILES validity rates per workflow and model, across
+  both arms, using `verify_results.py`'s extraction regex so the candidate set
+  matches what the pipeline actually consumed.
+- `statin_similarity_tanimoto.py`, `statin_pharmacophore_count_cosine.py`,
+  `statin_pharmacophore_featmap_sym3d.py` — how close the docking arm's molecules
+  come to the six known statins (ECFP/Tanimoto; ODDT count-cosine; 3D FeatMap).
+  Note that `statin_pharmacophore_count_cosine.py` imports its pharmacophore
+  helpers from a **sibling repo** (`~/python_mac/sim_assist/code/similarity_functions.py`,
+  added to `sys.path` at import time), so it only runs on a machine that also has
+  that checkout; the other two are self-contained.
+- `code_hl/make_summary_tables.py` — `SUMMARY_TABLES.md` for the HL arm. Every
+  metric is computed **per replicate first, then averaged** (not pooled over
+  compounds), with the spread given as the SD across replicates.
+
+### 4. Figures, structures, publishing
+
+The `make_*_grid_images.py` scripts build per-condition compound grids and
+score plots; the `make_*_sdfs.py` scripts re-dock selected top compounds and
+write their actual poses to SDF with score/QED tags. `publish_batches.py` then
+copies the public include-list from `results/batches/` into
+`results/published/` and writes `manifest.json`:
+
+```bash
+fao-env/bin/python code/publish_batches.py --dry-run
+fao-env/bin/python code/publish_batches.py
+```
+
+## The HL-gap arm
+
+`code_hl/` is the same pipeline against a materials-style objective: the
+**HOMO–LUMO gap**, computed with **GFN2-xTB** through `tblite`
+(`hl_gap_module.py`), on an RDKit ETKDGv3 + MMFF geometry. Differences from the
+docking arm:
+
+- `--method GFN2-xTB|GFN1-xTB|IPEA1-xTB` replaces `--protein`; run files are
+  named `<model>_<method>_<timestamp>.md`.
+- The proposer's tool is `calculate_HL_gap` instead of
+  `dock_and_get_interacting_residues`; there is **no pose and no pocket**, so no
+  in-pocket metric exists.
+- `make_summary_tables.py` drops QED as well: QED scores drug-likeness, which is
+  meaningless for a materials target, where a molecule can be an excellent
+  result and a terrible drug. SAS is kept — synthetic accessibility still
+  matters for something you intend to make.
+- `run_hl_ollama_nothink_5x4.sh` runs the kimi `--no-think` ablation.
+
+### ORCA cross-validation
+
+GFN2-xTB is semi-empirical, so the arm's top compounds are re-checked with DFT.
+`make_orca_validation_subset.py` takes the best molecule of every replicate from
+each proposer batch, deduplicates by InChIKey, and writes per-molecule
+directories containing `geom.xyz` (the *same* geometry the study's GFN2-xTB gaps
+were computed on) plus an ORCA 6 single-point input (WB97M-V / def2-TZVP,
+RIJCOSX, defgrid3, tightscf). `run_orca_validation.sh` runs them one at a time,
+is resumable (skips any molecule whose `.out` already has a final energy), and
+is meant to be launched detached. Inputs and outputs are published under
+`results/published/orca_validation/`.
 
 ## Smoke-testing models
 
@@ -468,6 +630,9 @@ python3 -u code/test_models.py                       # all models in new_models_
 python3 -u code/test_models.py --only glm-5.2:cloud  # just one
 ```
 
+`_gemini_smoke.py` is the equivalent one-shot check for the Gemini actor's
+function-calling path.
+
 ## Notes & caveats
 
 - **macOS docking**: dockstring prints a `DockstringWarning` that Mac scores may
@@ -478,16 +643,26 @@ python3 -u code/test_models.py --only glm-5.2:cloud  # just one
   as `invalid SMILES, skipped` instead. See
   [`suppressing_rdkit_smiles_errors.md`](suppressing_rdkit_smiles_errors.md) for a
   drop-in copy of that fix for other repos. `--rdkit-verbose` re-enables the log.
-- **`ANTHROPIC_BASE_URL` gotcha**: the Anthropic adversary routes to
+- **`ANTHROPIC_BASE_URL` gotcha**: the Anthropic client routes to
   `api.anthropic.com` explicitly so a locally-set `ANTHROPIC_BASE_URL` proxy
   (which 404s on `claude-*` names) is bypassed. Use `--anthropic-base-url` to
   point at your own proxy if you actually want one.
+- **Gemini thought signatures**: `GeminiActor` must preserve and echo back each
+  `Part.thought_signature` (opaque bytes, base64 in the JSON-safe transcript) on
+  every `function_call` *and* its matching `function_response`, or Gemini 3.x
+  rejects the next request with a 400. Don't strip them when editing transcripts
+  or resume sidecars.
+- **`--max-tool-calls` caps rounds, not calls**: the flag gates assistant
+  tool-calling round-trips, and each round may batch several calls. The name is
+  imprecise but the semantics are kept deliberately in both CLIs and both arms
+  for cross-study comparability; read actual call counts from
+  `tool_usage_<batch>.csv`.
 - **Keys per shell**: each fresh shell does not auto-load `.zshrc` exports, so
   `source ~/.zshrc` (or use `.env`) before launching.
 
 ## Standalone Vina docking (`vina_dock.py`)
 
-`vina_dock.py` (repo root) is a **standalone** AutoDock Vina harness, deliberately
+`code/vina_dock.py` is a **standalone** AutoDock Vina harness, deliberately
 separate from the `molopt.py` / `docking_module.py` pipeline (and not wired into
 the optimizer). It docks **any user-provided receptor PDB** (not just dockstring's
 58 targets) against a **SMILES** ligand, using only tools already in this env:
@@ -496,7 +671,9 @@ the optimizer). It docks **any user-provided receptor PDB** (not just dockstring
 - **Open Babel** for PDB↔PDBQT conversion (receptor needs `-xr` for a rigid
   PDBQT, otherwise Vina rejects the torsion-tree records),
 - **RDKit** for ligand 3D embedding,
-- **scipy** (`cKDTree`) for the blind pocket detector.
+- **scipy** (`cKDTree`) and **scikit-learn** (DBSCAN) for the blind pocket
+  detector — both are hard dependencies, listed in `requirements.txt`; neither
+  arrives transitively.
 
 ### Agent API (Python)
 
@@ -508,14 +685,17 @@ report = blind_dock("my_receptor.pdb", ["c1ccc(O)cc1", "CCO"], npockets=1)
 print(report)
 ```
 
-`blind_dock(receptor_pdb, smiles_list, npockets=1, ...) -> str` detects pockets
-once and reuses them for every ligand, docks each SMILES into the top `npockets`
+`blind_dock(receptor_pdb, smiles_list, npockets=1)` detects pockets once and
+reuses them for every ligand, docks each SMILES into the top `npockets`
 (default 1 — the validated #1 site; raise to 3 for a safety net on a novel
 receptor), and returns a multi-line report (receptor + receptor-PDBQT path +
 pocket centers; per-molecule score + pocket used + pose-SDF path; overall best
-molecule). **Per-molecule failures are caught and reported, not raised** — one
-bad SMILES never aborts the batch. Only setup failures (missing receptor, no
-obabel/Vina, no pockets detected) raise `DockError`.
+molecule). The signature stays **three arguments** on purpose, with the full
+implementation in the private `_blind_dock_impl`, because agents kept
+hallucinating extra keyword arguments. **Per-molecule failures are caught and
+reported, not raised** — one bad SMILES never aborts the batch. Only setup
+failures (missing receptor, no obabel/Vina, no pockets detected) raise
+`DockError`.
 
 Persisted artefacts (next to the input PDB): `<stem>.pdbqt` (rigid receptor,
 built once) and `<stem>_<i>.sdf` (top-3 poses for molecule i, from its

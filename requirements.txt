@@ -5,14 +5,21 @@ scikit-learn
 pubchempy
 openbabel-wheel
 dockstring
+tblite
 ollama
 anthropic
 openai
+google-genai
 
-# optional: only needed by analyze_replicates.py (replicate comparison plots)
+# --- analysis-only extras (not needed to run the optimizer itself) ---
+# only needed by analyze_replicates.py (replicate comparison tables + plots)
+# pandas
 # matplotlib
 
-# optional: only needed by analyze_shot_vs_agentic_stats.py (statistical tests)
+# only needed by analyze_shot_vs_agentic_stats.py (statistical tests)
 # statsmodels
 # tabulate
+
+# only needed by statin_similarity_tanimoto.py (ECFP fingerprints)
+# scikit-fingerprints
 
