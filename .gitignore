@@ -22,6 +22,10 @@ vina_run_*/
 .idea/
 .vscode/
 
-# --- Results batches (private study output; lives in its own private repo) ---
-# Do NOT commit run transcripts to the (public) parent repo.
+# --- Results batches (private working tree; lives in its own private repo) ---
+# Do NOT commit results/batches/ to this (public) parent repo -- it is the
+# working tree, tracked separately in the private `fao_batches` repo.
+# This is NOT a prohibition on publishing run data: the curated public share,
+# transcripts included, is results/published/, written by code/publish_batches.py
+# and committed deliberately for paper transparency.
 results/batches/
