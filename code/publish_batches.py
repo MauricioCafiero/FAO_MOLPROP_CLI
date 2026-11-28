@@ -65,6 +65,20 @@ COPY_ITEMS = [
     ('deepseek-v4-pro/analysis', 'compounds/zero_shot/deepseek-v4-pro'),
     ('first_response_5x4/analysis', 'compounds/first_response_5x4'),
     ('hl_batches/first_response_5x4/analysis', 'compounds/hl_first_response_5x4'),
+    # GA (non-LLM) baseline: scored compounds + the full evaluation log of every
+    # molecule the search scored, for both pools (frag10 = '5x4', full = '5x4_full')
+    # and both arms. Published for the same reason as the LLM conditions -- the GA
+    # is a control the paper's argument rests on, so its raw data is inspectable.
+    ('ga_baseline', 'compounds/ga_baseline'),
+    ('hl_batches/ga_baseline', 'compounds/hl_ga_baseline'),
+]
+
+# Whole-directory shares (figures, structures, DFT validation).
+WHOLE_DIR_ITEMS = [
+    ('images', 'images'),
+    ('hl_batches/images', 'hl_images'),
+    ('sdf', 'structures'),
+    ('hl_batches/orca_validation', 'orca_validation'),
 ]
 
 
@@ -97,9 +111,18 @@ def copy_tree(src, dst, manifest, dry):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
-    dry = ap.parse_args().dry_run
+    ap.add_argument('--only', default=None, metavar='SUBSTR',
+                    help='Publish only the items whose SOURCE path contains SUBSTR, and MERGE '
+                         'them into the existing manifest instead of rewriting it. Use this to '
+                         'add one share without re-copying (or re-dating) everything else.')
+    args = ap.parse_args()
+    dry, only = args.dry_run, args.only
     manifest = {}
-    for src, dst in COPY_ITEMS:
+    items = [(s, d) for s, d in COPY_ITEMS if only is None or only in s]
+    whole = [(s, d) for s, d in WHOLE_DIR_ITEMS if only is None or only in s]
+    if only is not None and not items and not whole:
+        raise SystemExit(f'--only {only!r} matched no items')
+    for src, dst in items:
         s = os.path.join(BATCHES, src)
         if os.path.isdir(s):
             copy_tree(s, dst, manifest, dry)
@@ -111,18 +134,25 @@ def main():
             manifest[dst] = {'source': src, 'sha256': sha256(s), 'bytes': os.path.getsize(s)}
         else:
             print(f'(missing, skipped) {src}')
-    # whole-dir shares (images, structures, orca validation)
-    for src, dst in (('images', 'images'),
-                     ('hl_batches/images', 'hl_images'),
-                     ('sdf', 'structures'),
-                     ('hl_batches/orca_validation', 'orca_validation')):
+    for src, dst in whole:
         copy_tree(os.path.join(BATCHES, src), dst, manifest, dry)
     if dry:
         print(f'dry run: {len(manifest)} files would be published')
+        for k in sorted(manifest):
+            print(f'  {k}')
         return
-    with open(os.path.join(OUT, 'manifest.json'), 'w') as f:
+    manifest_path = os.path.join(OUT, 'manifest.json')
+    n_new = len(manifest)
+    if only is not None and os.path.exists(manifest_path):
+        # merge: a filtered run must not drop the entries it did not look at
+        with open(manifest_path) as f:
+            merged = json.load(f)
+        merged.update(manifest)
+        manifest = merged
+    with open(manifest_path, 'w') as f:
         json.dump(manifest, f, indent=1, sort_keys=True)
-    print(f'published {len(manifest)} files to {os.path.relpath(OUT, ROOT)}')
+    print(f'published {n_new} files to {os.path.relpath(OUT, ROOT)} '
+          f'(manifest now lists {len(manifest)})')
 
 
 if __name__ == '__main__':

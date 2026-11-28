@@ -20,11 +20,19 @@ for HLG).
 | Directory | Contents |
 |---|---|
 | `transcripts/` | Raw session transcripts (`.md`, plus `.json` sidecars) per replicate — every proposer turn, adversary critique, and tool call. `hl_*` = HOMO–LUMO arm; the rest are docking. |
-| `compounds/` | Scored per-compound records: `compounds_*.csv` (one row per extracted molecule with scores), `summary_*.csv`, `best_per_replicate_*.csv`, `tool_usage_*.csv`. |
+| `compounds/` | Scored per-compound records: `compounds_*.csv` (one row per extracted molecule with scores), `summary_*.csv`, `best_per_replicate_*.csv`, `tool_usage_*.csv`. Includes the non-LLM GA baseline under `ga_baseline/` (docking) and `hl_ga_baseline/` (HLG). |
 | `structures/` | SDF files incl. `first_response_5x4/` top-binder structures. |
 | `images/`, `hl_images/` | Grid figures / score plots for the docking and HLG arms. |
 | `orca_validation/` | ORCA single-point validation inputs/outputs for top HLG binders (agentic 5x4 top compounds and a naphthalene reference), including `.gbw`, `.densities` intermediates. |
 | `manifest.json` | Every published file: source path in the working batches tree, sha256, size. |
+
+The GA baseline (`code/run_ga_baseline.py`) is published under
+`compounds/ga_baseline/` and `compounds/hl_ga_baseline/`, split by substituent
+pool: `5x4/` is the pool-matched `frag10` run (the 10 fragments frag-shot showed
+the LLM) and `5x4_full/` the full ~390-item pool. Each carries
+`compounds_ga_*.csv` (final scored molecules) and `ga_eval_log_ga_*.csv` (every
+molecule the search evaluated, generation by generation); the docking arm also
+has the GA's run log.
 
 First-response baseline compounds are under `compounds/first_response_5x4/`
 (docking) and `compounds/hl_first_response_5x4/` (HLG) — turn-1 proposer output

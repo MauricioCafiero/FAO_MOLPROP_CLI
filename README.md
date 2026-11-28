@@ -162,7 +162,7 @@ every file's source path + sha256 in `manifest.json`):
 | Directory | Contents |
 |---|---|
 | `transcripts/` | raw session transcripts (`.md` + `.json` sidecars) per replicate; `hl_*` = HL arm, the rest docking |
-| `compounds/` | scored per-compound records: `compounds_*.csv`, `summary_*.csv`, `best_per_replicate_*.csv`, `tool_usage_*.csv` |
+| `compounds/` | scored per-compound records: `compounds_*.csv`, `summary_*.csv`, `best_per_replicate_*.csv`, `tool_usage_*.csv`; plus the non-LLM GA baseline (`ga_baseline/`, `hl_ga_baseline/`) with its full per-generation evaluation log |
 | `structures/` | SDF files, incl. `first_response_5x4/` top binders |
 | `images/`, `hl_images/` | grid figures and score plots for each arm |
 | `orca_validation/` | ORCA single-point validation of the top HL compounds |
@@ -587,6 +587,10 @@ copies the public include-list from `results/batches/` into
 ```bash
 fao-env/bin/python code/publish_batches.py --dry-run
 fao-env/bin/python code/publish_batches.py
+
+# add or refresh ONE share without re-copying (or re-dating) the rest;
+# merges into the existing manifest instead of rewriting it
+fao-env/bin/python code/publish_batches.py --only ga_baseline --dry-run
 ```
 
 ## The HL-gap arm

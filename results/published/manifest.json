@@ -14,6 +14,36 @@
   "sha256": "2752f4ab792e0dd652dd55c0ed28e98242672b366ff3c1d5e5cb42c0541ec14a",
   "source": "first_response_5x4/analysis/summary_first_response_5x4.csv"
  },
+ "compounds/ga_baseline/5x4/analysis/compounds_ga_5x4.csv": {
+  "bytes": 4964,
+  "sha256": "2752efcade994d541087b1306951e6c3e819e59a3ac8afe664ab2d069a9dcdc5",
+  "source": "ga_baseline/5x4/analysis/compounds_ga_5x4.csv"
+ },
+ "compounds/ga_baseline/5x4/analysis/ga_eval_log_ga_5x4.csv": {
+  "bytes": 17055,
+  "sha256": "091e84fb6fba44a2cf3f3752edfcd4af25b6f46a02044289e622da94e35498ef",
+  "source": "ga_baseline/5x4/analysis/ga_eval_log_ga_5x4.csv"
+ },
+ "compounds/ga_baseline/5x4/run_ga_5x4.log": {
+  "bytes": 47094,
+  "sha256": "a3e81920adce1095b3b9569ad7137564a11d1418a65266d68405ae2f4c00f1ac",
+  "source": "ga_baseline/5x4/run_ga_5x4.log"
+ },
+ "compounds/ga_baseline/5x4_full/analysis/compounds_ga_5x4_full.csv": {
+  "bytes": 4870,
+  "sha256": "5157ec733a76e0d23cd38a22e334f5326f487a8efacbdc494a428442f71a540a",
+  "source": "ga_baseline/5x4_full/analysis/compounds_ga_5x4_full.csv"
+ },
+ "compounds/ga_baseline/5x4_full/analysis/ga_eval_log_ga_5x4_full.csv": {
+  "bytes": 17134,
+  "sha256": "5a0a8538ea582d3175491f9c94bbf779b7f1fe332977971db958e11c5f75b998",
+  "source": "ga_baseline/5x4_full/analysis/ga_eval_log_ga_5x4_full.csv"
+ },
+ "compounds/ga_baseline/5x4_full/run_ga_5x4_full.log": {
+  "bytes": 45327,
+  "sha256": "169c774b0e0aff9c83e83cf19ddbeaf7338acf4ebeba3cd867f4d4593a0a0f39",
+  "source": "ga_baseline/5x4_full/run_ga_5x4_full.log"
+ },
  "compounds/hl_first_response_5x4/best_per_replicate_first_response_5x4.csv": {
   "bytes": 2014,
   "sha256": "1227a725c238573b6ca51ad4b9aeb93ba8e53614e46a400ee7f001d48ef59b21",
@@ -28,6 +58,26 @@
   "bytes": 418,
   "sha256": "019e697bfb2973e12c888208a5f55c2a788e992813c91b0a2707e5dbb920b69a",
   "source": "hl_batches/first_response_5x4/analysis/summary_first_response_5x4.csv"
+ },
+ "compounds/hl_ga_baseline/5x4/analysis/compounds_ga_5x4.csv": {
+  "bytes": 5306,
+  "sha256": "5218ba080db3a9b7a3ca7bc7db3de11f65fda8740ae60cf56ed3954dfbc5c836",
+  "source": "hl_batches/ga_baseline/5x4/analysis/compounds_ga_5x4.csv"
+ },
+ "compounds/hl_ga_baseline/5x4/analysis/ga_eval_log_ga_5x4.csv": {
+  "bytes": 16962,
+  "sha256": "d544fe33c25c06a22a77a5ea7b50c3908e2698f1d7ce750bc82a6b35fc2bebfc",
+  "source": "hl_batches/ga_baseline/5x4/analysis/ga_eval_log_ga_5x4.csv"
+ },
+ "compounds/hl_ga_baseline/5x4_full/analysis/compounds_ga_5x4_full.csv": {
+  "bytes": 5635,
+  "sha256": "744e32109b7f33f7b283bc99dbffa47ed89eede1c20b5ccca5739d8a3ced773d",
+  "source": "hl_batches/ga_baseline/5x4_full/analysis/compounds_ga_5x4_full.csv"
+ },
+ "compounds/hl_ga_baseline/5x4_full/analysis/ga_eval_log_ga_5x4_full.csv": {
+  "bytes": 18156,
+  "sha256": "dc42331026cbe131d899d870be045331207d8c2324c41eb5098ee284fc58909b",
+  "source": "hl_batches/ga_baseline/5x4_full/analysis/ga_eval_log_ga_5x4_full.csv"
  },
  "hl_images/accumulated_Anthropic_haiku-45.png": {
   "bytes": 64841,
